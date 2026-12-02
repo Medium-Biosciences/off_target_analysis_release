@@ -1,8 +1,4 @@
-# Do Clinical Antibody Off-Targets Resemble Their Intended Targets?
-
-*A Multiscale Sequence, Structure, and Surface Analysis*
-
-Adil Yusuf and Hassan Kane · GEM Workshop, NeurIPS 2026
+# Do Clinical Antibody Off-Targets Resemble Their Intended Targets? A Multiscale Sequence, Structure, and Surface Analysis
 
 Antibodies can bind selectively to unintended antigens. We asked how often those antigens resemble the intended target in sequence, overall structure, or local surface features. We analyzed **140 off-target interactions across 46 clinical-stage or FDA-approved antibodies** from Dai et al.’s rapid extracellular antigen profiling (REAP) yeast-display screen against human extracellular proteins. [Original REAP study](https://doi.org/10.1016/j.str.2026.02.012)
 
