@@ -1,0 +1,50 @@
+{
+  "1": {
+    "name": "mmc1.pdf",
+    "sheet": null,
+    "role": "Supplementary Figures S1–S4",
+    "bytes": 635248,
+    "sha256": "5a1f59aa4b59ef2230b0e52850a0b5ddde7b8cbb7e556bd1c3fd35d193d12735",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0969212626000547-mmc1.pdf"
+  },
+  "2": {
+    "name": "mmc2.xlsx",
+    "sheet": "Supplementary Data 1-REAP Ag",
+    "role": "Antigen library",
+    "bytes": 1186018,
+    "sha256": "abf2dc0c3b75140635a6e5db051ff7f3c2f8b508ef1244c1ab82935c6612382b",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0969212626000547-mmc2.xlsx"
+  },
+  "3": {
+    "name": "mmc3.xlsx",
+    "sheet": "Supplementary Data 2",
+    "role": "Screened antibodies",
+    "bytes": 84125,
+    "sha256": "dc5d222371d4f0d3499878e249048004edad1f58f493cefb24485bcfd43d826b",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0969212626000547-mmc3.xlsx"
+  },
+  "4": {
+    "name": "mmc4.xlsx",
+    "sheet": "Supplementary Data 3",
+    "role": "Evidentic IgG REAP scores",
+    "bytes": 73124,
+    "sha256": "6c25266631a47cce6de6dbc4fe65877a2ee02465e7e967a8e10070bcba9b3b1a",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0969212626000547-mmc4.xlsx"
+  },
+  "5": {
+    "name": "mmc5.xlsx",
+    "sheet": "Supplementary Data 4",
+    "role": "IgG REAP scores",
+    "bytes": 91238,
+    "sha256": "9155f1ff85eba6da302c2fd148ed51e25bc730bcfe92a3c7236f2776e65e7a7c",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0969212626000547-mmc5.xlsx"
+  },
+  "6": {
+    "name": "mmc6.xlsx",
+    "sheet": "Supplementary Data 5",
+    "role": "REAP, PSR and HIC summary",
+    "bytes": 76162,
+    "sha256": "21a0ae001713f638eca9ae6b85e1cf9ea7fc110034ef9f7a4961b502464c4c19",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0969212626000547-mmc6.xlsx"
+  }
+}

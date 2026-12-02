@@ -1,0 +1,129 @@
+antibody	construct	tm_on_original128	tm_off_original128	tm_on_filtered108	tm_off_filtered108	filtered_status
+adebrelimab	CA12	0.21425	0.1851	0.21425	0.1851	retained
+aducanumab	DQA2_Epitope-1	0.10609	0.26867	0.14407	0.25432	retained
+aducanumab	GPR1	0.04116	0.41717			excluded
+aducanumab	IBSP	0.09446	0.17419			excluded
+aducanumab	IMPG1	0.16512	0.14655	0.2001	0.23361	retained
+alirocumab	PSAPL1	0.19588	0.37047	0.17743	0.3641	retained
+anifrolumab	FCER2	0.14296	0.26818	0.12458	0.24964	retained
+atezolizumab	FXYD3_Epitope-1-N	0.06633	0.15356	0.03935	0.37513	retained
+atezolizumab	HCST_Epitope-1-N	0.10252	0.337			excluded
+balstilimab	OR6C3_Epitope-1-N	0.08527	0.17909	0.09491	0.28388	retained
+balstilimab	OR7D4_Epitope-1-N	0.09773	0.21646	0.08426	0.23008	retained
+bimagrumab	RAMP2	0.24175	0.26053	0.22833	0.23433	retained
+brentuximab-vedotin	CYTL1	0.09744	0.21057	0.14579	0.21312	retained
+brodalumab	ACM5_Epitope-3-N	0.06395	0.19993	0.06395	0.19993	retained
+burosumab	C1orf233	0.2082	0.26754	0.25184	0.28385	retained
+carlumab	CCL8	0.8501	0.81737	0.8501	0.81737	retained
+cobolimab	CST4	0.23258	0.30477	0.29553	0.3159	retained
+cobolimab	TMEM91	0.13962	0.21203			excluded
+codrituzumab	BDKBR1	0.05524	0.37056	0.03129	0.74856	retained
+codrituzumab	DKK3	0.14503	0.21089	0.14034	0.20837	retained
+donanemab	DSC2	0.12437	0.14391	0.18061	0.14713	retained
+donanemab	MRP3_Epitope-3-N	0.01352	0.29819	0.02192	0.29819	retained
+donanemab	NPVF-N	0.03678	0.30979			excluded
+donanemab	PAQR1_Epitope-4-N	0.01742	0.3159	0.02414	0.51843	retained
+donanemab	SCN9A_Epitope-15-N	0.02648	0.16896	0.03972	0.13961	retained
+emactuzumab	C5AR2_Epitope-2-N	0.02832	0.18429	0.02832	0.18429	retained
+emactuzumab	IGFBP6	0.1892	0.34614	0.13061	0.39958	retained
+emactuzumab	TFF3	0.06973	0.2826	0.06973	0.2826	retained
+eptinezumab	SC5A3_Epitope-2-N	0.30773	0.34517	0.30773	0.34517	retained
+evolocumab	OR2L3_Epitope-3-N	0.11179	0.34159	0.11179	0.34159	retained
+evolocumab	OR2L8_Epitope-3-N	0.11221	0.34528	0.11221	0.34528	retained
+felzartamab	CFHR1	0.23753	0.20665	0.23753	0.20997	retained
+felzartamab	O56B1_Epitope-3-N	0.08173	0.25651	0.08173	0.25651	retained
+fezakinumab	IL22RA2	0.24958	0.18861	0.22917	0.19083	retained
+finotonlimab	LYG2	0.24534	0.20681	0.28085	0.21663	retained
+fletikumab	IL19	0.85181	0.86244	0.85181	0.86244	retained
+fremanezumab	TM9SF3	0.36677	0.10295	0.36677	0.10615	retained
+gantenerumab	ADRA1D	0.06258	0.30559			excluded
+gantenerumab	APJ_Epitope-1-N	0.02322	0.20545	0.04386	0.17562	retained
+gantenerumab	CAC1I_Epitope-1-N	0.022	0.4794	0.03532	0.4794	retained
+gantenerumab	CCL14	0.05999	0.34913	0.08422	0.33389	retained
+gantenerumab	CCL4	0.05645	0.34222	0.0838	0.33146	retained
+gantenerumab	CCL4L1	0.05615	0.33247	0.08435	0.35164	retained
+gantenerumab	CCR1_Epitope-4-N	0.01757	0.35762	0.02816	0.35762	retained
+gantenerumab	CCR2_Epitope-4-N	0.02057	0.48366	0.03202	0.47818	retained
+gantenerumab	CCR4_Epitope-4-N	0.0188	0.42137	0.02445	0.42692	retained
+gantenerumab	CD99L2	0.07229	0.22035	0.01708	0.36539	retained
+gantenerumab	CHRNA9	0.10492	0.26201	0.12989	0.21264	retained
+gantenerumab	CLD22_Epitope-2-N	0.03514	0.50323	0.05958	0.49769	retained
+gantenerumab	CTR3_Epitope-3-N	0.02523	0.49689	0.03734	0.51335	retained
+gantenerumab	CTRB1	0.12607	0.27124	0.17421	0.25502	retained
+gantenerumab	CXA3_Epitope-1-N	0.03684	0.38289	0.05715	0.42287	retained
+gantenerumab	CXA8_Epitope-1-N	0.03507	0.37855	0.05571	0.38862	retained
+gantenerumab	CXCL2	0.05857	0.33498	0.08309	0.36232	retained
+gantenerumab	CXCL3	0.05476	0.30575	0.07884	0.36102	retained
+gantenerumab	GAST	0.06178	0.32671			excluded
+gantenerumab	GHRHR_Epitope-3-N	0.00896	0.22745	0.01679	0.29493	retained
+gantenerumab	GP152_Epitope-1-N	0.03948	0.29713			excluded
+gantenerumab	GPC5D_Epitope-1-N	0.02306	0.24585			excluded
+gantenerumab	GPR1	0.04116	0.41717			excluded
+gantenerumab	GRM6_Epitope-3-N	0.03254	0.3961	0.05266	0.30454	retained
+gantenerumab	HCRTR2	0.04806	0.41724	0.04508	0.63442	retained
+gantenerumab	KCNS3_Epitope-1-N	0.01751	0.23583			excluded
+gantenerumab	MRGX3_Epitope-3-N	0.0209	0.46152			excluded
+gantenerumab	NALCN_Epitope-4-N	0.02452	0.32711	0.03911	0.32711	retained
+gantenerumab	NTCP2_Epitope-2-N	0.02917	0.38751	0.03941	0.42543	retained
+gantenerumab	O10A6_Epitope-3-N	0.03654	0.30771	0.06185	0.32192	retained
+gantenerumab	O13C9_Epitope-4-N	0.02632	0.4048			excluded
+gantenerumab	OPRK_Epitope-3-N	0.02737	0.35093	0.04463	0.33367	retained
+gantenerumab	OPRX_Epitope-3-N	0.02985	0.35413	0.04701	0.35183	retained
+gantenerumab	OR2H2_Epitope-3-N	0.02697	0.3086	0.05366	0.36014	retained
+gantenerumab	OR5K4_Epitope-2-N	0.03018	0.33786	0.04821	0.35105	retained
+gantenerumab	PAQR1_Epitope-4-N	0.01742	0.3159	0.02414	0.51843	retained
+gantenerumab	PAQR2_Epitope-4-N	0.01315	0.39044	0.02108	0.55313	retained
+gantenerumab	SCGB2A2	0.06558	0.38821	0.08342	0.35318	retained
+gantenerumab	SPOCK1	0.16202	0.23113	0.14831	0.24379	retained
+gantenerumab	SPOCK3	0.16492	0.23669	0.1462	0.22888	retained
+gantenerumab	TFF1	0.05357	0.34658	0.07194	0.30306	retained
+gantenerumab	TMEM108	0.06338	0.35076			excluded
+gantenerumab	TMG2_Epitope-1	0.06053	0.38397	0.08025	0.41849	retained
+gantenerumab	ZNRF3_Epitope-1	0.08453	0.26941	0.10671	0.22118	retained
+garadacimab	CASQ1	0.25748	0.19042	0.25748	0.19042	retained
+garadacimab	CXCR5	0.08628	0.2598	0.04881	0.52514	retained
+garadacimab	GHRHR	0.1857	0.30386	0.15842	0.30584	retained
+garadacimab	OPRK_Epitope-3-N	0.07658	0.1994	0.07658	0.1994	retained
+ianalumab	CAC1E_Epitope-7-N	0.08547	0.22435	0.2193	0.2193	retained
+ianalumab	GHRHR	0.21617	0.17583	0.2589	0.16606	retained
+ianalumab	O11A1_Epitope-1-N	0.17956	0.21202	0.18542	0.22589	retained
+lecanemab	CD160	0.08516	0.28647	0.12445	0.3039	retained
+lecanemab	FZD8	0.13501	0.27505	0.1281	0.25173	retained
+lecanemab	IMPG1	0.16512	0.14655	0.2001	0.23361	retained
+lecanemab	ODAM	0.10154	0.19407			excluded
+lecanemab	P2RY4_Epitope-3-N	0.0247	0.2719	0.03575	0.17444	retained
+lecanemab	TM163_Epitope-3-N	0.02163	0.35184	0.022	0.34484	retained
+litifilimab	FKBP14	0.24983	0.23322	0.24983	0.23322	retained
+marstacimab	TMEM149	0.15906	0.24305	0.16338	0.28144	retained
+nipocalimab	EFNB2	0.20189	0.24259	0.18166	0.28702	retained
+nipocalimab	GPC5D_Epitope-1-N	0.06765	0.24084			excluded
+nipocalimab	HCTR1	0.08382	0.38885	0.05607	0.54482	retained
+nipocalimab	O10A6_Epitope-3-N	0.09147	0.32855	0.09147	0.32855	retained
+nipocalimab	OR2H1_Epitope-3-N	0.09139	0.37765	0.06768	0.3095	retained
+nipocalimab	OR4KF_Epitope-3-N	0.08167	0.31872	0.08167	0.31872	retained
+nipocalimab	TMM44_Epitope-1-N	0.08169	0.42831			excluded
+nivolumab	MS4A3_Epitope-2-N	0.09192	0.30584	0.11963	0.21416	retained
+nivolumab	STRA6_Epitope-2-N	0.06154	0.21844			excluded
+ociperlimab	NECTIN4	0.82709	0.30859	0.82709	0.31904	retained
+ociperlimab	SGCA	0.57519	0.26983	0.56083	0.30091	retained
+oleclumab	TMG2_Epitope-1	0.07051	0.38625	0.06628	0.46391	retained
+otelixizumab	IFNGR1	0.5854	0.31018	0.5854	0.31018	retained
+panitumumab	IFNA8	0.11303	0.32723	0.11303	0.32723	retained
+pembrolizumab	TDGF1	0.18455	0.21228	0.1798	0.24276	retained
+rozanolixizumab	IBSP	0.12141	0.10849			excluded
+sarilumab	SCTR_Epitope-3-N	0.01686	0.18717	0.04102	0.16502	retained
+solanezumab	CCK	0.06302	0.53987	0.0343	0.7171	retained
+solanezumab	CTSR1_Epitope-1-N	0.02787	0.50753	0.04473	0.50753	retained
+solanezumab	GAST	0.06178	0.32671			excluded
+solanezumab	NPY2R_Epitope-3-N	0.0302	0.40138	0.04806	0.40138	retained
+solanezumab	OR2B3_Epitope-1-N	0.02967	0.21474	0.03018	0.33015	retained
+solanezumab	OR5K3_Epitope-2-N	0.02565	0.31358	0.02425	0.31207	retained
+solanezumab	OR5K4_Epitope-2-N	0.03018	0.33786	0.04821	0.35105	retained
+solanezumab	PODXL2	0.13997	0.18165	0.11904	0.31318	retained
+spesolimab	APLP2	0.28273	0.17229	0.27155	0.22847	retained
+sutimlimab	TMG2_Epitope-1	0.06383	0.34427	0.04996	0.34565	retained
+tanezumab	TSLP	0.22167	0.20908	0.22167	0.20908	retained
+tigatuzumab	APLP2	0.31082	0.10425	0.28857	0.11214	retained
+tralokinumab	IL4	0.74118	0.65068	0.74118	0.65068	retained
+ustekinumab	AGRN	0.19453	0.14819	0.15611	0.19354	retained
+zilovertamab	GPC6	0.20006	0.15732	0.25929	0.19242	retained

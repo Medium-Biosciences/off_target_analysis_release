@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite the workshop paper and the original REAP study."
+title: "Do Clinical Antibody Off-Targets Resemble Their Intended Targets? A Multiscale Sequence, Structure, and Surface Analysis"
+type: software
+authors:
+  - given-names: Adil
+    family-names: Yusuf
+  - given-names: Hassan
+    family-names: Kane
+repository-code: "https://github.com/Medium-Biosciences/off_target_analysis_release"
+references:
+  - type: article
+    title: "Off-target reactivity in clinical monoclonal antibodies"
+    authors:
+      - family-names: Dai
+        given-names: Yile
+      - family-names: Brouillard
+        given-names: Joseph
+      - family-names: Jaycox
+        given-names: Jillian R.
+    journal: Structure
+    year: 2026
+    volume: 34
+    issue: 5
+    doi: 10.1016/j.str.2026.02.012

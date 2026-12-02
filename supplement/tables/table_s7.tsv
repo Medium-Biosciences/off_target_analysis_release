@@ -1,0 +1,9 @@
+class	antibodies	pairs	antibody_percent	pair_percent
+Any resemblance criterion	8	9	17.3913043478	6.42857142857
+Main similarity group	5	6	10.8695652174	4.28571428571
+Short-fragment matches only	3	3	6.52173913043	2.14285714286
+No qualifying similarity	32	52	69.5652173913	37.1428571429
+With epitope score	10	22	21.7391304348	15.7142857143
+Without epitope score	22	30	47.8260869565	21.4285714286
+Amyloid-directed	6	79	13.0434782609	56.4285714286
+Total	46	140	100	100

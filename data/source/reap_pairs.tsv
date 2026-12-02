@@ -1,0 +1,141 @@
+antibody	construct	intended_target	reap_score	assay_file	assay_sheet	assay_cells	cognate_reap_score_reported	cognate_reap_status	global_exclusion_reason	epitope_reference_status
+adebrelimab	CA12	CD274	7.665499	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AE52	10.27191941	detected		unavailable
+aducanumab	CLDN2	APP	3.860482	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	H31	3.868760358	detected	pdb: no_experimental_structure; afdb: assay_sequence_not_in_model	available
+aducanumab	DQA2_Epitope-1	APP	6.994512	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	H110	3.868760358	detected		available
+aducanumab	GPR1	APP	9.054741	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	H6	3.868760358	detected	pdb: coordinate_coverage_below_90; afdb: fewer than 10 residues with pLDDT >= 70	available
+aducanumab	IBSP	APP	3.115826	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	H32	3.868760358	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+aducanumab	IMPG1	APP	6.267048	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	H27	3.868760358	detected		available
+alirocumab	PSAPL1	PCSK9	5.797769	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AC50	0	measured_nonhit		unavailable
+anifrolumab	FCER2	IFNAR1	6.152308	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	Y47	4.347135276	detected		unavailable
+anselamimab	CCR4_Epitope-4-N	Amyloid fibril	3.527748	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C83	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	MCFD2	Amyloid fibril	7.374588	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C20	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O10H2_Epitope-1-N	Amyloid fibril	6.312309	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C92	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O10H3_Epitope-1-N	Amyloid fibril	6.394125	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C91	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O10H5_Epitope-1-N	Amyloid fibril	2.185861	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C98	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O10V1_Epitope-1-N	Amyloid fibril	6.839235	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C90	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O13D1_Epitope-1	Amyloid fibril	3.357418	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C96	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O52A5_Epitope-1-N	Amyloid fibril	2.426357	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C97	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	O5AP2_Epitope-1-N	Amyloid fibril	6.12278	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C94	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	OR1Q1_Epitope-1-N	Amyloid fibril	3.569427	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C95	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+anselamimab	OR5DI_Epitope-1-N	Amyloid fibril	6.173824	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	C93	target not included in the library	not_in_library	No canonical intended-target structural reference	unavailable
+atezolizumab	FXYD3_Epitope-1-N	CD274	3.540276	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	D24	9.891967	detected		available
+atezolizumab	HCST_Epitope-1-N	CD274	4.31182	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	D23	9.891967	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+balstilimab	OR6C3_Epitope-1-N	PDCD1	3.448011	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	N118	8.135149774	detected		unavailable
+balstilimab	OR7D4_Epitope-1-N	PDCD1	2.023391	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	N119	8.135149774	detected		unavailable
+bimagrumab	RAMP2	ACVR2A / B	4.587608	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AK58	8.37 / 5.68	detected		available
+brentuximab-vedotin	CYTL1	TNFRSF8	6.37782	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	P21	5.883474	detected		unavailable
+brodalumab	ACM5_Epitope-3-N	IL17RA	3.200743	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AA121	5.072005546	detected		unavailable
+burosumab	C1orf233	FGF23	4.536269	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	X46	9.403221582	detected		unavailable
+carlumab	CCL8	CCL2	3.937961	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AI57	5.35392515379315	detected		available
+cobolimab	CST4	HAVCR2	2.08903	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	O40	2.380098232	detected		unavailable
+cobolimab	TMEM91	HAVCR2	4.078564	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	O39	2.380098232	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	unavailable
+codrituzumab	BDKBR1	GPC3	4.877375	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	P41	5.54298763946008	detected		unavailable
+codrituzumab	DKK3	GPC3	2.46663	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	P42	5.54298763946008	detected		unavailable
+donanemab	DSC2	APP	2.897281	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	G30	2.408148506	detected		unavailable
+donanemab	MRP3_Epitope-3-N	APP	2.745985	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	G109	2.408148506	detected		unavailable
+donanemab	NPVF-N	APP	2.984874	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	G29	2.408148506	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	unavailable
+donanemab	PAQR1_Epitope-4-N	APP	2.15311	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	G69	2.408148506	detected		unavailable
+donanemab	SCN9A_Epitope-15-N	APP	5.646445	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	G108	2.408148506	detected		unavailable
+emactuzumab	C5AR2_Epitope-2-N	CSF1R	2.516263	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	K113	5.278274707	detected		available
+emactuzumab	IGFBP6	CSF1R	6.716501	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	K37	5.278274707	detected		available
+emactuzumab	TFF3	CSF1R	8.581883	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	K36	5.278274707	detected		available
+eptinezumab	SC5A3_Epitope-2-N	CALCA	3.560743	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	T120	0	measured_nonhit		unavailable
+evolocumab	OR2L3_Epitope-3-N	PCSK9	3.008229	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	M116	0	measured_nonhit		unavailable
+evolocumab	OR2L8_Epitope-3-N	PCSK9	2.302615	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	M117	0	measured_nonhit		unavailable
+felzartamab	CFHR1	CD38	3.323297	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	L38	7.3383914	detected		unavailable
+felzartamab	O56B1_Epitope-3-N	CD38	2.50535	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	L115	7.3383914	detected		unavailable
+fezakinumab	IL22RA2	IL22	3.644146	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AL59	10.0221049423893	detected		unavailable
+finotonlimab	LYG2	PDCD1	2.847613	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AD51	0	measured_nonhit		unavailable
+fletikumab	IL19	IL20	2.078141	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AM60	5.23428769441705	detected		unavailable
+fremanezumab	TM9SF3	CALCA	6.240267	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	U44	0	measured_nonhit		unavailable
+gantenerumab	ADRA1D	APP	2.139456	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B16	0.992163935	measured_nonhit	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	APJ_Epitope-1-N	APP	2.970646	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B71	0.992163935	measured_nonhit		available
+gantenerumab	CAC1I_Epitope-1-N	APP	2.596448	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B80	0.992163935	measured_nonhit		available
+gantenerumab	CCL14	APP	2.052379	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B17	0.992163935	measured_nonhit		available
+gantenerumab	CCL4	APP	2.72354	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B11	0.992163935	measured_nonhit		available
+gantenerumab	CCL4L1	APP	2.165489	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B15	0.992163935	measured_nonhit		available
+gantenerumab	CCR1_Epitope-4-N	APP	2.3516	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B85	0.992163935	measured_nonhit		available
+gantenerumab	CCR2_Epitope-4-N	APP	2.914436	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B72	0.992163935	measured_nonhit		available
+gantenerumab	CCR4_Epitope-4-N	APP	2.499712	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B83	0.992163935	measured_nonhit		available
+gantenerumab	CD99L2	APP	3.712141	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B4	0.992163935	measured_nonhit		available
+gantenerumab	CHRNA9	APP	2.720684	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B12	0.992163935	measured_nonhit		available
+gantenerumab	CLD22_Epitope-2-N	APP	2.11202	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B88	0.992163935	measured_nonhit		available
+gantenerumab	CTR3_Epitope-3-N	APP	2.814837	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B75	0.992163935	measured_nonhit		available
+gantenerumab	CTRB1	APP	2.777352	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B10	0.992163935	measured_nonhit		available
+gantenerumab	CXA3_Epitope-1-N	APP	2.755879	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B76	0.992163935	measured_nonhit		available
+gantenerumab	CXA8_Epitope-1-N	APP	2.515727	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B82	0.992163935	measured_nonhit		available
+gantenerumab	CXCL2	APP	2.940115	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B9	0.992163935	measured_nonhit		available
+gantenerumab	CXCL3	APP	2.433761	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B14	0.992163935	measured_nonhit		available
+gantenerumab	GAST	APP	3.093396	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B7	0.992163935	measured_nonhit	pdb: assay_sequence_overlap_below_90; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	GHRHR_Epitope-3-N	APP	2.602592	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B79	0.992163935	measured_nonhit		available
+gantenerumab	GP152_Epitope-1-N	APP	3.654625	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B65	0.992163935	measured_nonhit	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	GPC5D_Epitope-1-N	APP	3.458175	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B66	0.992163935	measured_nonhit	pdb: coordinate_coverage_below_90; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	GPR1	APP	3.441229	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B6	0.992163935	measured_nonhit	pdb: coordinate_coverage_below_90; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	GRM6_Epitope-3-N	APP	2.619985	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B78	0.992163935	measured_nonhit		available
+gantenerumab	HCRTR2	APP	2.720074	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B13	0.992163935	measured_nonhit		available
+gantenerumab	KCNS3_Epitope-1-N	APP	2.828879	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B74	0.992163935	measured_nonhit	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	MRGX3_Epitope-3-N	APP	2.034509	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B89	0.992163935	measured_nonhit	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	NALCN_Epitope-4-N	APP	2.999289	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B70	0.992163935	measured_nonhit		available
+gantenerumab	NTCP2_Epitope-2-N	APP	2.533169	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B81	0.992163935	measured_nonhit		available
+gantenerumab	O10A6_Epitope-3-N	APP	2.204057	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B87	0.992163935	measured_nonhit		available
+gantenerumab	O13C9_Epitope-4-N	APP	2.892876	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B73	0.992163935	measured_nonhit	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	OPRK_Epitope-3-N	APP	3.327005	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B67	0.992163935	measured_nonhit		available
+gantenerumab	OPRX_Epitope-3-N	APP	2.217254	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B86	0.992163935	measured_nonhit		available
+gantenerumab	OR2H2_Epitope-3-N	APP	2.654253	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B77	0.992163935	measured_nonhit		available
+gantenerumab	OR5K4_Epitope-2-N	APP	3.694726	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B64	0.992163935	measured_nonhit		available
+gantenerumab	PAQR1_Epitope-4-N	APP	3.047513	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B69	0.992163935	measured_nonhit		available
+gantenerumab	PAQR2_Epitope-4-N	APP	4.444614	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B63	0.992163935	measured_nonhit		available
+gantenerumab	SCGB2A2	APP	4.72923	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B3	0.992163935	measured_nonhit		available
+gantenerumab	SPOCK1	APP	3.702175	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B5	0.992163935	measured_nonhit		available
+gantenerumab	SPOCK3	APP	2.035076	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B19	0.992163935	measured_nonhit		available
+gantenerumab	TFF1	APP	3.047036	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B8	0.992163935	measured_nonhit		available
+gantenerumab	TMEM108	APP	2.051331	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B18	0.992163935	measured_nonhit	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+gantenerumab	TMG2_Epitope-1	APP	3.273728	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B68	0.992163935	measured_nonhit		available
+gantenerumab	ZNRF3_Epitope-1	APP	2.37883	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	B84	0.992163935	measured_nonhit		available
+garadacimab	CASQ1	F12	4.001229	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	I34	5.268323689	detected		available
+garadacimab	CXCR5	F12	4.022315	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	I33	5.268323689	detected		available
+garadacimab	GHRHR	F12	2.717392	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	I35	5.268323689	detected		available
+garadacimab	OPRK_Epitope-3-N	F12	2.078576	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	I67	5.268323689	detected		available
+ianalumab	CAC1E_Epitope-7-N	TNFRSF13C	3.571145	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	J112	8.115932912	detected		unavailable
+ianalumab	GHRHR	TNFRSF13C	2.317524	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	J35	8.115932912	detected		unavailable
+ianalumab	O11A1_Epitope-1-N	TNFRSF13C	7.949489	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	J111	8.115932912	detected		unavailable
+lecanemab	CD160	APP	7.028283	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	F25	3.652754369	detected		unavailable
+lecanemab	FZD8	APP	6.889662	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	F26	3.652754369	detected		unavailable
+lecanemab	IMPG1	APP	5.730551	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	F27	3.652754369	detected		unavailable
+lecanemab	ODAM	APP	5.006793	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	F28	3.652754369	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	unavailable
+lecanemab	P2RY4_Epitope-3-N	APP	8.696513	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	F106	3.652754369	detected		unavailable
+lecanemab	TM163_Epitope-3-N	APP	8.528253	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	F107	3.652754369	detected		unavailable
+litifilimab	FKBP14	CLEC4C	4.091397	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	Q43	1.955378901	measured_nonhit		unavailable
+marstacimab	TMEM149	TFPI	7.911306	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AH56	1.908356034	measured_nonhit		unavailable
+nipocalimab	EFNB2	FCGRT	6.879902	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E23	3.124216993	detected		available
+nipocalimab	GPC5D_Epitope-1-N	FCGRT	6.681477	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E66	3.124216993	detected	pdb: coordinate_coverage_below_90; afdb: fewer than 10 residues with pLDDT >= 70	available
+nipocalimab	HCTR1	FCGRT	5.892651	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E24	3.124216993	detected		available
+nipocalimab	O10A6_Epitope-3-N	FCGRT	6.138095	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E87	3.124216993	detected		available
+nipocalimab	OR2H1_Epitope-3-N	FCGRT	3.82729	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E104	3.124216993	detected		available
+nipocalimab	OR4KF_Epitope-3-N	FCGRT	3.733378	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E105	3.124216993	detected		available
+nipocalimab	TMM44_Epitope-1-N	FCGRT	4.540852	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	E103	3.124216993	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+nivolumab	MS4A3_Epitope-2-N	PDCD1	3.022609	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	N25	2.200627	detected		available
+nivolumab	STRA6_Epitope-2-N	PDCD1	4.143936	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	N26	2.200627	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+ociperlimab	NECTIN4	TIGIT	4.674582481	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AG55	10.14784184	detected		available
+ociperlimab	SGCA	TIGIT	4.780153	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AG54	10.14784184	detected		available
+oleclumab	TMG2_Epitope-1	NT5E	3.496632	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	S68	1.624714789	measured_nonhit		unavailable
+otelixizumab	IFNGR1	CD3E	4.341416	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AO61	0.012577039	measured_nonhit		unavailable
+panitumumab	IFNA8	EGFR	3.409999	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	V45	5.655922225	detected		available
+pembrolizumab	TDGF1	PDCD1	7.720928	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	M20	5.375653	detected		available
+rozanolixizumab	IBSP	FCRN	2.624895	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	W32	4.47970972	detected	pdb: no_experimental_structure; afdb: fewer than 10 residues with pLDDT >= 70	available
+sarilumab	SCTR_Epitope-3-N	IL6R	3.201689	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AN122	7.272049452	detected		available
+solanezumab	CCK	APP	4.991709	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D22	9.308281293	detected		available
+solanezumab	CTSR1_Epitope-1-N	APP	8.863913	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D99	9.308281293	detected		available
+solanezumab	GAST	APP	5.133188	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D7	9.308281293	detected	pdb: assay_sequence_overlap_below_90; afdb: fewer than 10 residues with pLDDT >= 70	available
+solanezumab	NPY2R_Epitope-3-N	APP	7.194778	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D100	9.308281293	detected		available
+solanezumab	OR2B3_Epitope-1-N	APP	5.329773	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D101	9.308281293	detected		available
+solanezumab	OR5K3_Epitope-2-N	APP	3.071972	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D102	9.308281293	detected		available
+solanezumab	OR5K4_Epitope-2-N	APP	5.495675	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D64	9.308281293	detected		available
+solanezumab	PODXL2	APP	6.319777	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	D21	9.308281293	detected		available
+spesolimab	APLP2	IL1RL2 / IL1RAP	2.188411	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AB49	0	measured_nonhit		available
+sutimlimab	TMG2_Epitope-1	C1S	7.227894	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	R68	0.498123168	measured_nonhit		unavailable
+tanezumab	TSLP	NGF	5.698131	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AP62	0	measured_nonhit		available
+tigatuzumab	APLP2	TNFRSF10B	3.356769	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AJ49	4.33358269436825	detected		unavailable
+tralokinumab	IL4	IL13	4.061453	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	Z48	7.208048771	detected		available
+ustekinumab	AGRN	IL23/ IL12	4.807246	data_s3_evidentic_igg_reap_scores.xlsx	Supplementary Data 3	T22	9.97 / 9.83	detected		available
+zilovertamab	GPC6	ROR1	4.027483	data_s4_igg_reap_scores.xlsx	Supplementary Data 4	AF53	5.550902138	detected		unavailable

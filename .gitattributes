@@ -1,0 +1,3 @@
+# TSV records can end with empty fields.
+*.tsv whitespace=-blank-at-eol
+analysis/structural/folddisco_completion.patch whitespace=-blank-at-eol,-blank-at-eof
