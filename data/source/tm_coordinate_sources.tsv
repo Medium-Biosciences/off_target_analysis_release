@@ -1,0 +1,283 @@
+archive_file	structure_id	chain	model_id	pdb_id	uniprot_accession	residue_start	residue_end	residues_before	residues_after_plddt
+filtered/intended/ACVR2A__P27037.pdb	ACVR2A__P27037	A	AF-P27037-F1		P27037	20	135	116	92
+filtered/intended/APP__P05067.pdb	APP__P05067	A	AF-P05067-F1		P05067	18	699	663	408
+filtered/intended/C1S__P09871.pdb	C1S__P09871	A	AF-P09871-F1		P09871	16	688	673	629
+filtered/intended/CALCA-N__P06881.pdb	CALCA-N__P06881	F	9AUC	9AUC	P06881	1	37		
+filtered/intended/CCL2__P13500.pdb	CCL2__P13500	B	7SO0	7SO0	P13500	7	76		
+filtered/intended/CD274__Q9NZQ7.pdb	CD274__Q9NZQ7	A	4Z18	4Z18	Q9NZQ7	2	213		
+filtered/intended/CD38__P28907.pdb	CD38__P28907	A	6VUA	6VUA	P28907	3	257		
+filtered/intended/CD3E__P07766.pdb	CD3E__P07766	D	8ES8	8ES8	P07766	34	127		
+filtered/intended/CLEC4C__Q8WTT0.pdb	CLEC4C__Q8WTT0	A	AF-Q8WTT0-F1		Q8WTT0	45	213	169	169
+filtered/intended/CSF1R__P07333.pdb	CSF1R__P07333	A	4LIQ	4LIQ	P07333	22	502		
+filtered/intended/EGFR__P00533.pdb	EGFR__P00533	A	7SYD	7SYD	P00533	25	638		
+filtered/intended/F12__P00748.pdb	F12__P00748	A	6X0T	6X0T	P00748	17	258		
+filtered/intended/FCGRT__P55899.pdb	FCGRT__P55899	A	6C98	6C98	P55899	4	267		
+filtered/intended/FGF23__Q9GZV9.pdb	FGF23__Q9GZV9	A	AF-Q9GZV9-F1		Q9GZV9	25	251	227	148
+filtered/intended/GPC3__P51654.pdb	GPC3__P51654	A	AF-P51654-F1		P51654	25	566	542	383
+filtered/intended/HAVCR2__Q8TDQ0.pdb	HAVCR2__Q8TDQ0	A	AF-Q8TDQ0-F1		Q8TDQ0	22	202	181	127
+filtered/intended/IFNAR1__P17181.pdb	IFNAR1__P17181	A	AF-P17181-F1		P17181	28	436	409	372
+filtered/intended/IL12B__P29460.pdb	IL12B__P29460	A	5MJ3	5MJ3	P29460	1	306		
+filtered/intended/IL13__P35225.pdb	IL13__P35225	A	5E4E	5E4E	P35225	1	113		
+filtered/intended/IL17RA__Q96F46.pdb	IL17RA__Q96F46	B	5NAN	5NAN	Q96F46	1	271		
+filtered/intended/IL1RAP__Q9NPH3.pdb	IL1RAP__Q9NPH3	A	9I7X	9I7X	Q9NPH3	2	330		
+filtered/intended/IL20__Q9NYY1.pdb	IL20__Q9NYY1	A	4DOH	4DOH	Q9NYY1	2	153		
+filtered/intended/IL22__Q9GZX6.pdb	IL22__Q9GZX6	A	1M4R	1M4R	Q9GZX6	10	151		
+filtered/intended/IL6R__P08887.pdb	IL6R__P08887	A	AF-P08887-F1		P08887	20	365	346	294
+filtered/intended/NGFB__P01138.pdb	NGFB__P01138	A	1WWW	1WWW	P01138	2	115		
+filtered/intended/NT5E__P21589.pdb	NT5E__P21589	A	6TVE	6TVE	P21589	24	546		
+filtered/intended/PCSK9__Q8NBP7.pdb	PCSK9__Q8NBP7	A	6U3I	6U3I	Q8NBP7	453	682		
+filtered/intended/PDCD1__Q15116.pdb	PDCD1__Q15116	A	AF-Q15116-F1		Q15116	21	170	150	118
+filtered/intended/ROR1__Q01973.pdb	ROR1__Q01973	A	AF-Q01973-F1		Q01973	30	391	362	284
+filtered/intended/TFPI__P10646.pdb	TFPI__P10646	A	AF-P10646-F1		P10646	29	304	276	177
+filtered/intended/TIGIT__Q495A1.pdb	TIGIT__Q495A1	A	3Q0H	3Q0H	Q495A1	2	109		
+filtered/intended/TNFRSF10B__O14763.pdb	TNFRSF10B__O14763	A	AF-O14763-F1		O14763	56	210	155	109
+filtered/intended/TNFRSF13C__Q96RJ3.pdb	TNFRSF13C__Q96RJ3	A	AF-Q96RJ3-F1		Q96RJ3	1	78	78	24
+filtered/intended/TNFRSF8__P28908.pdb	TNFRSF8__P28908	A	AF-P28908-F1		P28908	19	379	361	186
+filtered/off_target/ACM5_Epitope-3-N__P08912.pdb	ACM5_Epitope-3-N__P08912	A	6OL9	6OL9	P08912	152	173		
+filtered/off_target/AGRN__O00468.pdb	AGRN__O00468	A	AF-O00468-F1		O00468	540	971	432	223
+filtered/off_target/APJ_Epitope-1-N__P35414.pdb	APJ_Epitope-1-N__P35414	A	2LOT	2LOT	P35414	1	26		
+filtered/off_target/APLP2__Q06481.pdb	APLP2__Q06481	A	AF-Q06481-F1		Q06481	32	692	649	420
+filtered/off_target/BDKBR1__P46663.pdb	BDKBR1__P46663	A	AF-P46663-F1		P46663	1	40	40	13
+filtered/off_target/C1orf233__F2Z333.pdb	C1orf233__F2Z333	A	AF-F2Z333-F1		F2Z333	21	182	162	124
+filtered/off_target/C5AR2_Epitope-2-N__Q9P296.pdb	C5AR2_Epitope-2-N__Q9P296	A	9V35	9V35	Q9P296	152	170		
+filtered/off_target/CA12__O43570.pdb	CA12__O43570	A	9F2O	9F2O	O43570	4	263		
+filtered/off_target/CAC1E_Epitope-7-N__Q15878.pdb	CAC1E_Epitope-7-N__Q15878	A	7YG5	7YG5	Q15878	1166	1189		
+filtered/off_target/CAC1I_Epitope-1-N__Q9P0X4.pdb	CAC1I_Epitope-1-N__Q9P0X4	A	7WLI	7WLI	Q9P0X4	100	120		
+filtered/off_target/CASQ1__P31415.pdb	CASQ1__P31415	A	5CRG	5CRG	P31415	1	354		
+filtered/off_target/CCK__P06307.pdb	CCK__P06307	A	AF-P06307-F1		P06307	46	103	58	18
+filtered/off_target/CCL14__Q16627.pdb	CCL14__Q16627	A	2Q8R	2Q8R	Q16627	1	66		
+filtered/off_target/CCL4L1__Q8NHW4.pdb	CCL4L1__Q8NHW4	A	AF-Q8NHW4-F1		Q8NHW4	24	92	69	61
+filtered/off_target/CCL4__P13236.pdb	CCL4__P13236	A	2X6L	2X6L	P13236	4	69		
+filtered/off_target/CCL8__P80075.pdb	CCL8__P80075	A	7S5A	7S5A	P80075	1	73		
+filtered/off_target/CCR1_Epitope-4-N__P32246.pdb	CCR1_Epitope-4-N__P32246	E	7VL9	7VL9	P32246	269	285		
+filtered/off_target/CCR2_Epitope-4-N__P41597.pdb	CCR2_Epitope-4-N__P41597	A	6GPX	6GPX	P41597	292	308		
+filtered/off_target/CCR4_Epitope-4-N__P51679.pdb	CCR4_Epitope-4-N__P51679	A	11TF	11TF	P51679	383	399		
+filtered/off_target/CD160__O95971.pdb	CD160__O95971	A	AF-O95971-F1		O95971	27	159	133	110
+filtered/off_target/CD99L2__Q8TCZ2.pdb	CD99L2__Q8TCZ2	A	AF-Q8TCZ2-F1		Q8TCZ2	26	185	160	13
+filtered/off_target/CFHR1__Q03591.pdb	CFHR1__Q03591	A	AF-Q03591-F1		Q03591	19	330	312	305
+filtered/off_target/CHRNA9__Q9UGM1.pdb	CHRNA9__Q9UGM1	A	4UXU	4UXU	Q9UGM1	3	212		
+filtered/off_target/CLD22_Epitope-2-N__Q8N7P3.pdb	CLD22_Epitope-2-N__Q8N7P3	A	AF-Q8N7P3-F1		Q8N7P3	139	164	26	26
+filtered/off_target/CST4__P01036.pdb	CST4__P01036	A	AF-P01036-F1		P01036	21	141	121	114
+filtered/off_target/CTR3_Epitope-3-N__Q8WY07.pdb	CTR3_Epitope-3-N__Q8WY07	A	AF-Q8WY07-F1		Q8WY07	213	233	21	19
+filtered/off_target/CTRB1__P17538.pdb	CTRB1__P17538	A	AF-P17538-F1		P17538	19	263	245	237
+filtered/off_target/CTSR1_Epitope-1-N__Q8NEC5.pdb	CTSR1_Epitope-1-N__Q8NEC5	A	AF-Q8NEC5-F1		Q8NEC5	467	485	19	19
+filtered/off_target/CXA3_Epitope-1-N__Q9Y6H8.pdb	CXA3_Epitope-1-N__Q9Y6H8	A	AF-Q9Y6H8-F1		Q9Y6H8	41	71	31	31
+filtered/off_target/CXA8_Epitope-1-N__P48165.pdb	CXA8_Epitope-1-N__P48165	A	AF-P48165-F1		P48165	43	71	29	29
+filtered/off_target/CXCL2__P19875.pdb	CXCL2__P19875	B	8XVU	8XVU	P19875	5	69		
+filtered/off_target/CXCL3__P19876.pdb	CXCL3__P19876	B	8XWF	8XWF	P19876	1	67		
+filtered/off_target/CXCR5__P32302.pdb	CXCR5__P32302	A	AF-P32302-F1		P32302	1	55	55	12
+filtered/off_target/CYTL1__Q9NRR1.pdb	CYTL1__Q9NRR1	A	AF-Q9NRR1-F1		Q9NRR1	23	136	114	103
+filtered/off_target/DKK3__Q9UBP4.pdb	DKK3__Q9UBP4	A	AF-Q9UBP4-F1		Q9UBP4	22	350	329	225
+filtered/off_target/DQA2_Epitope-1__P01906.pdb	DQA2_Epitope-1__P01906	A	AF-P01906-F1		P01906	24	217	194	185
+filtered/off_target/DSC2__Q02487.pdb	DSC2__Q02487	H	7A7D	7A7D	Q02487	1	544		
+filtered/off_target/EFNB2__P52799.pdb	EFNB2__P52799	A	AF-P52799-F1		P52799	28	229	202	138
+filtered/off_target/FCER2__P06734.pdb	FCER2__P06734	A	AF-P06734-F1		P06734	150	321	172	132
+filtered/off_target/FKBP14__Q9NWM8.pdb	FKBP14__Q9NWM8	A	4MSP	4MSP	Q9NWM8	10	198		
+filtered/off_target/FXYD3_Epitope-1-N__Q14802.pdb	FXYD3_Epitope-1-N__Q14802	A	AF-Q14802-F1		Q14802	21	38	18	12
+filtered/off_target/FZD8__Q9H461.pdb	FZD8__Q9H461	A	AF-Q9H461-F1		Q9H461	28	275	248	162
+filtered/off_target/GHRHR_Epitope-3-N__Q02643.pdb	GHRHR_Epitope-3-N__Q02643	D	24TB	24TB	Q02643	241	258		
+filtered/off_target/GHRHR__Q02643.pdb	GHRHR__Q02643	A	AF-Q02643-F1		Q02643	23	132	110	94
+filtered/off_target/GPC6__Q9Y625.pdb	GPC6__Q9Y625	A	AF-Q9Y625-F1		Q9Y625	24	529	506	424
+filtered/off_target/GRM6_Epitope-3-N__O15303.pdb	GRM6_Epitope-3-N__O15303	A	9LLZ	9LLZ	O15303	695	724		
+filtered/off_target/HCRTR2__O43614.pdb	HCRTR2__O43614	A	AF-O43614-F1		O43614	1	54	54	20
+filtered/off_target/HCTR1__O43613.pdb	HCTR1__O43613	A	AF-O43613-F1		O43613	1	46	46	17
+filtered/off_target/IFNA8__P32881.pdb	IFNA8__P32881	A	6JHD	6JHD	P32881	1	166		
+filtered/off_target/IFNGR1__P15260.pdb	IFNGR1__P15260	C	1FG9	1FG9	P15260	12	224		
+filtered/off_target/IGFBP6__P24592.pdb	IGFBP6__P24592	A	AF-P24592-F1		P24592	28	240	213	109
+filtered/off_target/IL19__Q9UHD0.pdb	IL19__Q9UHD0	A	1N1F	1N1F	Q9UHD0	7	159		
+filtered/off_target/IL22RA2__Q969J5.pdb	IL22RA2__Q969J5	A	AF-Q969J5-F1		Q969J5	22	263	210	187
+filtered/off_target/IL4__P05112.pdb	IL4__P05112	A	2D48	2D48	P05112	1	129		
+filtered/off_target/IMPG1__Q17R60.pdb	IMPG1__Q17R60	A	AF-Q17R60-F1		Q17R60	21	797	777	327
+filtered/off_target/LYG2__Q86SG7.pdb	LYG2__Q86SG7	A	AF-Q86SG7-F1		Q86SG7	20	212	193	177
+filtered/off_target/MRP3_Epitope-3-N__O15438.pdb	MRP3_Epitope-3-N__O15438	A	8HVH	8HVH	O15438	154	171		
+filtered/off_target/MS4A3_Epitope-2-N__Q96HJ5.pdb	MS4A3_Epitope-2-N__Q96HJ5	A	AF-Q96HJ5-F1		Q96HJ5	146	175	30	28
+filtered/off_target/NALCN_Epitope-4-N__Q8IZF0.pdb	NALCN_Epitope-4-N__Q8IZF0	A	6XIW	6XIW	Q8IZF0	404	422		
+filtered/off_target/NECTIN4__Q96NY8.pdb	NECTIN4__Q96NY8	A	AF-Q96NY8-F1		Q96NY8	32	349	318	307
+filtered/off_target/NPY2R_Epitope-3-N__P49146.pdb	NPY2R_Epitope-3-N__P49146	A	7DDZ	7DDZ	P49146	350	379		
+filtered/off_target/NTCP2_Epitope-2-N__Q12908.pdb	NTCP2_Epitope-2-N__Q12908	A	AF-Q12908-F1		Q12908	104	126	23	23
+filtered/off_target/O10A6_Epitope-3-N__Q8NH74.pdb	O10A6_Epitope-3-N__Q8NH74	A	AF-Q8NH74-F1		Q8NH74	161	197	37	37
+filtered/off_target/O11A1_Epitope-1-N__Q9GZK7.pdb	O11A1_Epitope-1-N__Q9GZK7	A	AF-Q9GZK7-F1		Q9GZK7	1	27	27	18
+filtered/off_target/O56B1_Epitope-3-N__Q8NGI3.pdb	O56B1_Epitope-3-N__Q8NGI3	A	AF-Q8NGI3-F1		Q8NGI3	170	205	36	36
+filtered/off_target/OPRK_Epitope-3-N__P41145.pdb	OPRK_Epitope-3-N__P41145	D	9XDR	9XDR	P41145	274	299		
+filtered/off_target/OPRX_Epitope-3-N__P41146.pdb	OPRX_Epitope-3-N__P41146	A	5DHG	5DHG	P41146	263	285		
+filtered/off_target/OR2B3_Epitope-1-N__O76000.pdb	OR2B3_Epitope-1-N__O76000	A	AF-O76000-F1		O76000	1	25	25	16
+filtered/off_target/OR2H1_Epitope-3-N__Q9GZK4.pdb	OR2H1_Epitope-3-N__Q9GZK4	A	AF-Q9GZK4-F1		Q9GZK4	157	193	37	31
+filtered/off_target/OR2H2_Epitope-3-N__O95918.pdb	OR2H2_Epitope-3-N__O95918	A	AF-O95918-F1		O95918	157	193	37	37
+filtered/off_target/OR2L3_Epitope-3-N__Q8NG85.pdb	OR2L3_Epitope-3-N__Q8NG85	A	AF-Q8NG85-F1		Q8NG85	158	194	37	37
+filtered/off_target/OR2L8_Epitope-3-N__Q8NGY9.pdb	OR2L8_Epitope-3-N__Q8NGY9	A	AF-Q8NGY9-F1		Q8NGY9	158	194	37	37
+filtered/off_target/OR4KF_Epitope-3-N__Q8NH41.pdb	OR4KF_Epitope-3-N__Q8NH41	A	AF-Q8NH41-F1		Q8NH41	159	195	37	37
+filtered/off_target/OR5K3_Epitope-2-N__A6NET4.pdb	OR5K3_Epitope-2-N__A6NET4	A	AF-A6NET4-F1		A6NET4	78	97	20	20
+filtered/off_target/OR5K4_Epitope-2-N__A6NMS3.pdb	OR5K4_Epitope-2-N__A6NMS3	A	AF-A6NMS3-F1		A6NMS3	76	97	22	22
+filtered/off_target/OR6C3_Epitope-1-N__Q9NZP0.pdb	OR6C3_Epitope-1-N__Q9NZP0	A	AF-Q9NZP0-F1		Q9NZP0	1	22	22	17
+filtered/off_target/OR7D4_Epitope-1-N__Q8NG98.pdb	OR7D4_Epitope-1-N__Q8NG98	A	AF-Q8NG98-F1		Q8NG98	1	25	25	15
+filtered/off_target/P2RY4_Epitope-3-N__P51582.pdb	P2RY4_Epitope-3-N__P51582	E	9K0K	9K0K	P51582	199	220		
+filtered/off_target/PAQR1_Epitope-4-N__Q96A54.pdb	PAQR1_Epitope-4-N__Q96A54	A	AF-Q96A54-F1		Q96A54	359	375	17	13
+filtered/off_target/PAQR2_Epitope-4-N__Q86V24.pdb	PAQR2_Epitope-4-N__Q86V24	A	AF-Q86V24-F1		Q86V24	370	386	17	12
+filtered/off_target/PODXL2__Q9NZ53.pdb	PODXL2__Q9NZ53	A	AF-Q9NZ53-F1		Q9NZ53	33	500	468	121
+filtered/off_target/PSAPL1__Q6NUJ1.pdb	PSAPL1__Q6NUJ1	A	AF-Q6NUJ1-F1		Q6NUJ1	61	144	84	74
+filtered/off_target/RAMP2__O60895.pdb	RAMP2__O60895	A	AF-O60895-F1		O60895	43	145	103	88
+filtered/off_target/SC5A3_Epitope-2-N__P53794.pdb	SC5A3_Epitope-2-N__P53794	A	AF-P53794-F1		P53794	58	86	29	29
+filtered/off_target/SCGB2A2__Q13296.pdb	SCGB2A2__Q13296	A	AF-Q13296-F1		Q13296	19	93	75	73
+filtered/off_target/SCN9A_Epitope-15-N__Q15858.pdb	SCN9A_Epitope-15-N__Q15858	A	7W9K	7W9K	Q15858	1705	1726		
+filtered/off_target/SCTR_Epitope-3-N__P47872.pdb	SCTR_Epitope-3-N__P47872	B	6WZG	6WZG	P47872	271	288		
+filtered/off_target/SGCA__Q16586.pdb	SGCA__Q16586	A	AF-Q16586-F1		Q16586	24	290	267	230
+filtered/off_target/SPOCK1__Q08629.pdb	SPOCK1__Q08629	A	AF-Q08629-F1		Q08629	22	439	418	205
+filtered/off_target/SPOCK3__Q9BQ16.pdb	SPOCK3__Q9BQ16	A	AF-Q9BQ16-F1		Q9BQ16	22	436	412	216
+filtered/off_target/TDGF1__P13385.pdb	TDGF1__P13385	A	AF-P13385-F1		P13385	31	150	120	70
+filtered/off_target/TFF1__P04155.pdb	TFF1__P04155	A	1HI7	1HI7	P04155	1	60		
+filtered/off_target/TFF3__Q07654.pdb	TFF3__Q07654	A	1E9T	1E9T	Q07654	1	59		
+filtered/off_target/TM163_Epitope-3-N__Q8TC26.pdb	TM163_Epitope-3-N__Q8TC26	A	AF-Q8TC26-F1		Q8TC26	239	255	17	17
+filtered/off_target/TM9SF3__Q9HD45.pdb	TM9SF3__Q9HD45	A	AF-Q9HD45-F1		Q9HD45	29	223	195	188
+filtered/off_target/TMEM149__Q9H665.pdb	TMEM149__Q9H665	A	AF-Q9H665-F1		Q9H665	23	163	141	74
+filtered/off_target/TMG2_Epitope-1__O14669.pdb	TMG2_Epitope-1__O14669	A	AF-O14669-F1		O14669	50	109	60	47
+filtered/off_target/TSLP__Q969D9.pdb	TSLP__Q969D9	A	5J12	5J12	Q969D9	29	154		
+filtered/off_target/ZNRF3_Epitope-1__Q9ULT6.pdb	ZNRF3_Epitope-1__Q9ULT6	A	8G4Y	8G4Y	Q9ULT6	4	156		
+unfiltered/intended/ACVR2A__P27037.pdb	ACVR2A__P27037	A	AF-P27037-F1		P27037	20	135		
+unfiltered/intended/APP__P05067.pdb	APP__P05067	A	AF-P05067-F1		P05067	18	699		
+unfiltered/intended/C1S__P09871.pdb	C1S__P09871	A	AF-P09871-F1		P09871	16	688		
+unfiltered/intended/CALCA-N__P06881.pdb	CALCA-N__P06881	F	9AUC	9AUC	P06881	1	37		
+unfiltered/intended/CCL2__P13500.pdb	CCL2__P13500	B	7SO0	7SO0	P13500	7	76		
+unfiltered/intended/CD274__Q9NZQ7.pdb	CD274__Q9NZQ7	A	4Z18	4Z18	Q9NZQ7	2	213		
+unfiltered/intended/CD38__P28907.pdb	CD38__P28907	A	6VUA	6VUA	P28907	3	257		
+unfiltered/intended/CD3E__P07766.pdb	CD3E__P07766	D	8ES8	8ES8	P07766	34	127		
+unfiltered/intended/CLEC4C__Q8WTT0.pdb	CLEC4C__Q8WTT0	A	AF-Q8WTT0-F1		Q8WTT0	45	213		
+unfiltered/intended/CSF1R__P07333.pdb	CSF1R__P07333	A	4LIQ	4LIQ	P07333	22	502		
+unfiltered/intended/EGFR__P00533.pdb	EGFR__P00533	A	7SYD	7SYD	P00533	25	638		
+unfiltered/intended/F12__P00748.pdb	F12__P00748	A	6X0T	6X0T	P00748	17	258		
+unfiltered/intended/FCGRT__P55899.pdb	FCGRT__P55899	A	6C98	6C98	P55899	4	267		
+unfiltered/intended/FGF23__Q9GZV9.pdb	FGF23__Q9GZV9	A	AF-Q9GZV9-F1		Q9GZV9	25	251		
+unfiltered/intended/GPC3__P51654.pdb	GPC3__P51654	A	AF-P51654-F1		P51654	25	566		
+unfiltered/intended/HAVCR2__Q8TDQ0.pdb	HAVCR2__Q8TDQ0	A	AF-Q8TDQ0-F1		Q8TDQ0	22	202		
+unfiltered/intended/IFNAR1__P17181.pdb	IFNAR1__P17181	A	AF-P17181-F1		P17181	28	436		
+unfiltered/intended/IL12B__P29460.pdb	IL12B__P29460	A	5MJ3	5MJ3	P29460	1	306		
+unfiltered/intended/IL13__P35225.pdb	IL13__P35225	A	5E4E	5E4E	P35225	1	113		
+unfiltered/intended/IL17RA__Q96F46.pdb	IL17RA__Q96F46	B	5NAN	5NAN	Q96F46	1	271		
+unfiltered/intended/IL1RAP__Q9NPH3.pdb	IL1RAP__Q9NPH3	A	9I7X	9I7X	Q9NPH3	2	330		
+unfiltered/intended/IL20__Q9NYY1.pdb	IL20__Q9NYY1	A	4DOH	4DOH	Q9NYY1	2	153		
+unfiltered/intended/IL22__Q9GZX6.pdb	IL22__Q9GZX6	A	1M4R	1M4R	Q9GZX6	10	151		
+unfiltered/intended/IL6R__P08887.pdb	IL6R__P08887	A	AF-P08887-F1		P08887	20	365		
+unfiltered/intended/NGFB__P01138.pdb	NGFB__P01138	A	1WWW	1WWW	P01138	2	115		
+unfiltered/intended/NT5E__P21589.pdb	NT5E__P21589	A	6TVE	6TVE	P21589	24	546		
+unfiltered/intended/PCSK9__Q8NBP7.pdb	PCSK9__Q8NBP7	A	6U3I	6U3I	Q8NBP7	453	682		
+unfiltered/intended/PDCD1__Q15116.pdb	PDCD1__Q15116	A	AF-Q15116-F1		Q15116	21	170		
+unfiltered/intended/ROR1__Q01973.pdb	ROR1__Q01973	A	AF-Q01973-F1		Q01973	30	391		
+unfiltered/intended/TFPI__P10646.pdb	TFPI__P10646	A	AF-P10646-F1		P10646	29	304		
+unfiltered/intended/TIGIT__Q495A1.pdb	TIGIT__Q495A1	A	3Q0H	3Q0H	Q495A1	2	109		
+unfiltered/intended/TNFRSF10B__O14763.pdb	TNFRSF10B__O14763	A	AF-O14763-F1		O14763	56	210		
+unfiltered/intended/TNFRSF13C__Q96RJ3.pdb	TNFRSF13C__Q96RJ3	A	AF-Q96RJ3-F1		Q96RJ3	1	78		
+unfiltered/intended/TNFRSF8__P28908.pdb	TNFRSF8__P28908	A	AF-P28908-F1		P28908	19	379		
+unfiltered/off_target/ACM5_Epitope-3-N__P08912.pdb	ACM5_Epitope-3-N__P08912	A	6OL9	6OL9	P08912	152	173		
+unfiltered/off_target/ADRA1D__P25100.pdb	ADRA1D__P25100	A	AF-P25100-F1		P25100	1	95		
+unfiltered/off_target/AGRN__O00468.pdb	AGRN__O00468	A	AF-O00468-F1		O00468	540	971		
+unfiltered/off_target/APJ_Epitope-1-N__P35414.pdb	APJ_Epitope-1-N__P35414	A	2LOT	2LOT	P35414	1	26		
+unfiltered/off_target/APLP2__Q06481.pdb	APLP2__Q06481	A	AF-Q06481-F1		Q06481	32	692		
+unfiltered/off_target/BDKBR1__P46663.pdb	BDKBR1__P46663	A	AF-P46663-F1		P46663	1	40		
+unfiltered/off_target/C1orf233__F2Z333.pdb	C1orf233__F2Z333	A	AF-F2Z333-F1		F2Z333	21	182		
+unfiltered/off_target/C5AR2_Epitope-2-N__Q9P296.pdb	C5AR2_Epitope-2-N__Q9P296	A	9V35	9V35	Q9P296	152	170		
+unfiltered/off_target/CA12__O43570.pdb	CA12__O43570	A	9F2O	9F2O	O43570	4	263		
+unfiltered/off_target/CAC1E_Epitope-7-N__Q15878.pdb	CAC1E_Epitope-7-N__Q15878	A	7YG5	7YG5	Q15878	1166	1189		
+unfiltered/off_target/CAC1I_Epitope-1-N__Q9P0X4.pdb	CAC1I_Epitope-1-N__Q9P0X4	A	7WLI	7WLI	Q9P0X4	100	120		
+unfiltered/off_target/CASQ1__P31415.pdb	CASQ1__P31415	A	5CRG	5CRG	P31415	1	354		
+unfiltered/off_target/CCK__P06307.pdb	CCK__P06307	A	AF-P06307-F1		P06307	46	103		
+unfiltered/off_target/CCL14__Q16627.pdb	CCL14__Q16627	A	2Q8R	2Q8R	Q16627	1	66		
+unfiltered/off_target/CCL4L1__Q8NHW4.pdb	CCL4L1__Q8NHW4	A	AF-Q8NHW4-F1		Q8NHW4	24	92		
+unfiltered/off_target/CCL4__P13236.pdb	CCL4__P13236	A	2X6L	2X6L	P13236	4	69		
+unfiltered/off_target/CCL8__P80075.pdb	CCL8__P80075	A	7S5A	7S5A	P80075	1	73		
+unfiltered/off_target/CCR1_Epitope-4-N__P32246.pdb	CCR1_Epitope-4-N__P32246	E	7VL9	7VL9	P32246	269	285		
+unfiltered/off_target/CCR2_Epitope-4-N__P41597.pdb	CCR2_Epitope-4-N__P41597	A	6GPX	6GPX	P41597	292	308		
+unfiltered/off_target/CCR4_Epitope-4-N__P51679.pdb	CCR4_Epitope-4-N__P51679	A	11TF	11TF	P51679	383	399		
+unfiltered/off_target/CD160__O95971.pdb	CD160__O95971	A	AF-O95971-F1		O95971	27	159		
+unfiltered/off_target/CD99L2__Q8TCZ2.pdb	CD99L2__Q8TCZ2	A	AF-Q8TCZ2-F1		Q8TCZ2	26	185		
+unfiltered/off_target/CFHR1__Q03591.pdb	CFHR1__Q03591	A	AF-Q03591-F1		Q03591	19	330		
+unfiltered/off_target/CHRNA9__Q9UGM1.pdb	CHRNA9__Q9UGM1	A	4UXU	4UXU	Q9UGM1	3	212		
+unfiltered/off_target/CLD22_Epitope-2-N__Q8N7P3.pdb	CLD22_Epitope-2-N__Q8N7P3	A	AF-Q8N7P3-F1		Q8N7P3	139	164		
+unfiltered/off_target/CST4__P01036.pdb	CST4__P01036	A	AF-P01036-F1		P01036	21	141		
+unfiltered/off_target/CTR3_Epitope-3-N__Q8WY07.pdb	CTR3_Epitope-3-N__Q8WY07	A	AF-Q8WY07-F1		Q8WY07	213	233		
+unfiltered/off_target/CTRB1__P17538.pdb	CTRB1__P17538	A	AF-P17538-F1		P17538	19	263		
+unfiltered/off_target/CTSR1_Epitope-1-N__Q8NEC5.pdb	CTSR1_Epitope-1-N__Q8NEC5	A	AF-Q8NEC5-F1		Q8NEC5	467	485		
+unfiltered/off_target/CXA3_Epitope-1-N__Q9Y6H8.pdb	CXA3_Epitope-1-N__Q9Y6H8	A	AF-Q9Y6H8-F1		Q9Y6H8	41	71		
+unfiltered/off_target/CXA8_Epitope-1-N__P48165.pdb	CXA8_Epitope-1-N__P48165	A	AF-P48165-F1		P48165	43	71		
+unfiltered/off_target/CXCL2__P19875.pdb	CXCL2__P19875	B	8XVU	8XVU	P19875	5	69		
+unfiltered/off_target/CXCL3__P19876.pdb	CXCL3__P19876	B	8XWF	8XWF	P19876	1	67		
+unfiltered/off_target/CXCR5__P32302.pdb	CXCR5__P32302	A	AF-P32302-F1		P32302	1	55		
+unfiltered/off_target/CYTL1__Q9NRR1.pdb	CYTL1__Q9NRR1	A	AF-Q9NRR1-F1		Q9NRR1	23	136		
+unfiltered/off_target/DKK3__Q9UBP4.pdb	DKK3__Q9UBP4	A	AF-Q9UBP4-F1		Q9UBP4	22	350		
+unfiltered/off_target/DQA2_Epitope-1__P01906.pdb	DQA2_Epitope-1__P01906	A	AF-P01906-F1		P01906	24	217		
+unfiltered/off_target/DSC2__Q02487.pdb	DSC2__Q02487	H	7A7D	7A7D	Q02487	1	544		
+unfiltered/off_target/EFNB2__P52799.pdb	EFNB2__P52799	A	AF-P52799-F1		P52799	28	229		
+unfiltered/off_target/FCER2__P06734.pdb	FCER2__P06734	A	AF-P06734-F1		P06734	150	321		
+unfiltered/off_target/FKBP14__Q9NWM8.pdb	FKBP14__Q9NWM8	A	4MSP	4MSP	Q9NWM8	10	198		
+unfiltered/off_target/FXYD3_Epitope-1-N__Q14802.pdb	FXYD3_Epitope-1-N__Q14802	A	AF-Q14802-F1		Q14802	21	38		
+unfiltered/off_target/FZD8__Q9H461.pdb	FZD8__Q9H461	A	AF-Q9H461-F1		Q9H461	28	275		
+unfiltered/off_target/GAST__P01350.pdb	GAST__P01350	A	AF-P01350-F1		P01350	22	92		
+unfiltered/off_target/GHRHR_Epitope-3-N__Q02643.pdb	GHRHR_Epitope-3-N__Q02643	D	24TB	24TB	Q02643	241	258		
+unfiltered/off_target/GHRHR__Q02643.pdb	GHRHR__Q02643	A	AF-Q02643-F1		Q02643	23	132		
+unfiltered/off_target/GP152_Epitope-1-N__Q8TDT2.pdb	GP152_Epitope-1-N__Q8TDT2	A	AF-Q8TDT2-F1		Q8TDT2	1	33		
+unfiltered/off_target/GPC5D_Epitope-1-N__Q9NZD1.pdb	GPC5D_Epitope-1-N__Q9NZD1	A	AF-Q9NZD1-F1		Q9NZD1	1	27		
+unfiltered/off_target/GPC6__Q9Y625.pdb	GPC6__Q9Y625	A	AF-Q9Y625-F1		Q9Y625	24	529		
+unfiltered/off_target/GPR1__P46091.pdb	GPR1__P46091	A	AF-P46091-F1		P46091	1	41		
+unfiltered/off_target/GRM6_Epitope-3-N__O15303.pdb	GRM6_Epitope-3-N__O15303	A	9LLZ	9LLZ	O15303	695	724		
+unfiltered/off_target/HCRTR2__O43614.pdb	HCRTR2__O43614	A	AF-O43614-F1		O43614	1	54		
+unfiltered/off_target/HCST_Epitope-1-N__Q9UBK5.pdb	HCST_Epitope-1-N__Q9UBK5	A	AF-Q9UBK5-F1		Q9UBK5	19	48		
+unfiltered/off_target/HCTR1__O43613.pdb	HCTR1__O43613	A	AF-O43613-F1		O43613	1	46		
+unfiltered/off_target/IBSP__P21815.pdb	IBSP__P21815	A	AF-P21815-F1		P21815	17	317		
+unfiltered/off_target/IFNA8__P32881.pdb	IFNA8__P32881	A	6JHD	6JHD	P32881	1	166		
+unfiltered/off_target/IFNGR1__P15260.pdb	IFNGR1__P15260	C	1FG9	1FG9	P15260	12	224		
+unfiltered/off_target/IGFBP6__P24592.pdb	IGFBP6__P24592	A	AF-P24592-F1		P24592	28	240		
+unfiltered/off_target/IL19__Q9UHD0.pdb	IL19__Q9UHD0	A	1N1F	1N1F	Q9UHD0	7	159		
+unfiltered/off_target/IL22RA2__Q969J5.pdb	IL22RA2__Q969J5	A	AF-Q969J5-F1		Q969J5	22	263		
+unfiltered/off_target/IL4__P05112.pdb	IL4__P05112	A	2D48	2D48	P05112	1	129		
+unfiltered/off_target/IMPG1__Q17R60.pdb	IMPG1__Q17R60	A	AF-Q17R60-F1		Q17R60	21	797		
+unfiltered/off_target/KCNS3_Epitope-1-N__Q9BQ31.pdb	KCNS3_Epitope-1-N__Q9BQ31	A	AF-Q9BQ31-F1		Q9BQ31	205	220		
+unfiltered/off_target/LYG2__Q86SG7.pdb	LYG2__Q86SG7	A	AF-Q86SG7-F1		Q86SG7	20	212		
+unfiltered/off_target/MRGX3_Epitope-3-N__Q96LB0.pdb	MRGX3_Epitope-3-N__Q96LB0	A	AF-Q96LB0-F1		Q96LB0	162	177		
+unfiltered/off_target/MRP3_Epitope-3-N__O15438.pdb	MRP3_Epitope-3-N__O15438	A	8HVH	8HVH	O15438	154	171		
+unfiltered/off_target/MS4A3_Epitope-2-N__Q96HJ5.pdb	MS4A3_Epitope-2-N__Q96HJ5	A	AF-Q96HJ5-F1		Q96HJ5	146	175		
+unfiltered/off_target/NALCN_Epitope-4-N__Q8IZF0.pdb	NALCN_Epitope-4-N__Q8IZF0	A	6XIW	6XIW	Q8IZF0	404	422		
+unfiltered/off_target/NECTIN4__Q96NY8.pdb	NECTIN4__Q96NY8	A	AF-Q96NY8-F1		Q96NY8	32	349		
+unfiltered/off_target/NPVF-N__Q9HCQ7.pdb	NPVF-N__Q9HCQ7	A	AF-Q9HCQ7-F1		Q9HCQ7	56	92		
+unfiltered/off_target/NPY2R_Epitope-3-N__P49146.pdb	NPY2R_Epitope-3-N__P49146	A	7DDZ	7DDZ	P49146	350	379		
+unfiltered/off_target/NTCP2_Epitope-2-N__Q12908.pdb	NTCP2_Epitope-2-N__Q12908	A	AF-Q12908-F1		Q12908	104	126		
+unfiltered/off_target/O10A6_Epitope-3-N__Q8NH74.pdb	O10A6_Epitope-3-N__Q8NH74	A	AF-Q8NH74-F1		Q8NH74	161	197		
+unfiltered/off_target/O11A1_Epitope-1-N__Q9GZK7.pdb	O11A1_Epitope-1-N__Q9GZK7	A	AF-Q9GZK7-F1		Q9GZK7	1	27		
+unfiltered/off_target/O13C9_Epitope-4-N__Q8NGT0.pdb	O13C9_Epitope-4-N__Q8NGT0	A	AF-Q8NGT0-F1		Q8NGT0	259	277		
+unfiltered/off_target/O56B1_Epitope-3-N__Q8NGI3.pdb	O56B1_Epitope-3-N__Q8NGI3	A	AF-Q8NGI3-F1		Q8NGI3	170	205		
+unfiltered/off_target/ODAM__A1E959.pdb	ODAM__A1E959	A	AF-A1E959-F1		A1E959	16	279		
+unfiltered/off_target/OPRK_Epitope-3-N__P41145.pdb	OPRK_Epitope-3-N__P41145	D	9XDR	9XDR	P41145	274	299		
+unfiltered/off_target/OPRX_Epitope-3-N__P41146.pdb	OPRX_Epitope-3-N__P41146	A	5DHG	5DHG	P41146	263	285		
+unfiltered/off_target/OR2B3_Epitope-1-N__O76000.pdb	OR2B3_Epitope-1-N__O76000	A	AF-O76000-F1		O76000	1	25		
+unfiltered/off_target/OR2H1_Epitope-3-N__Q9GZK4.pdb	OR2H1_Epitope-3-N__Q9GZK4	A	AF-Q9GZK4-F1		Q9GZK4	157	193		
+unfiltered/off_target/OR2H2_Epitope-3-N__O95918.pdb	OR2H2_Epitope-3-N__O95918	A	AF-O95918-F1		O95918	157	193		
+unfiltered/off_target/OR2L3_Epitope-3-N__Q8NG85.pdb	OR2L3_Epitope-3-N__Q8NG85	A	AF-Q8NG85-F1		Q8NG85	158	194		
+unfiltered/off_target/OR2L8_Epitope-3-N__Q8NGY9.pdb	OR2L8_Epitope-3-N__Q8NGY9	A	AF-Q8NGY9-F1		Q8NGY9	158	194		
+unfiltered/off_target/OR4KF_Epitope-3-N__Q8NH41.pdb	OR4KF_Epitope-3-N__Q8NH41	A	AF-Q8NH41-F1		Q8NH41	159	195		
+unfiltered/off_target/OR5K3_Epitope-2-N__A6NET4.pdb	OR5K3_Epitope-2-N__A6NET4	A	AF-A6NET4-F1		A6NET4	78	97		
+unfiltered/off_target/OR5K4_Epitope-2-N__A6NMS3.pdb	OR5K4_Epitope-2-N__A6NMS3	A	AF-A6NMS3-F1		A6NMS3	76	97		
+unfiltered/off_target/OR6C3_Epitope-1-N__Q9NZP0.pdb	OR6C3_Epitope-1-N__Q9NZP0	A	AF-Q9NZP0-F1		Q9NZP0	1	22		
+unfiltered/off_target/OR7D4_Epitope-1-N__Q8NG98.pdb	OR7D4_Epitope-1-N__Q8NG98	A	AF-Q8NG98-F1		Q8NG98	1	25		
+unfiltered/off_target/P2RY4_Epitope-3-N__P51582.pdb	P2RY4_Epitope-3-N__P51582	E	9K0K	9K0K	P51582	199	220		
+unfiltered/off_target/PAQR1_Epitope-4-N__Q96A54.pdb	PAQR1_Epitope-4-N__Q96A54	A	AF-Q96A54-F1		Q96A54	359	375		
+unfiltered/off_target/PAQR2_Epitope-4-N__Q86V24.pdb	PAQR2_Epitope-4-N__Q86V24	A	AF-Q86V24-F1		Q86V24	370	386		
+unfiltered/off_target/PODXL2__Q9NZ53.pdb	PODXL2__Q9NZ53	A	AF-Q9NZ53-F1		Q9NZ53	33	500		
+unfiltered/off_target/PSAPL1__Q6NUJ1.pdb	PSAPL1__Q6NUJ1	A	AF-Q6NUJ1-F1		Q6NUJ1	61	144		
+unfiltered/off_target/RAMP2__O60895.pdb	RAMP2__O60895	A	AF-O60895-F1		O60895	43	145		
+unfiltered/off_target/SC5A3_Epitope-2-N__P53794.pdb	SC5A3_Epitope-2-N__P53794	A	AF-P53794-F1		P53794	58	86		
+unfiltered/off_target/SCGB2A2__Q13296.pdb	SCGB2A2__Q13296	A	AF-Q13296-F1		Q13296	19	93		
+unfiltered/off_target/SCN9A_Epitope-15-N__Q15858.pdb	SCN9A_Epitope-15-N__Q15858	A	7W9K	7W9K	Q15858	1705	1726		
+unfiltered/off_target/SCTR_Epitope-3-N__P47872.pdb	SCTR_Epitope-3-N__P47872	B	6WZG	6WZG	P47872	271	288		
+unfiltered/off_target/SGCA__Q16586.pdb	SGCA__Q16586	A	AF-Q16586-F1		Q16586	24	290		
+unfiltered/off_target/SPOCK1__Q08629.pdb	SPOCK1__Q08629	A	AF-Q08629-F1		Q08629	22	439		
+unfiltered/off_target/SPOCK3__Q9BQ16.pdb	SPOCK3__Q9BQ16	A	AF-Q9BQ16-F1		Q9BQ16	22	436		
+unfiltered/off_target/STRA6_Epitope-2-N__Q9BX79.pdb	STRA6_Epitope-2-N__Q9BX79	A	AF-Q9BX79-F1		Q9BX79	122	144		
+unfiltered/off_target/TDGF1__P13385.pdb	TDGF1__P13385	A	AF-P13385-F1		P13385	31	150		
+unfiltered/off_target/TFF1__P04155.pdb	TFF1__P04155	A	1HI7	1HI7	P04155	1	60		
+unfiltered/off_target/TFF3__Q07654.pdb	TFF3__Q07654	A	1E9T	1E9T	Q07654	1	59		
+unfiltered/off_target/TM163_Epitope-3-N__Q8TC26.pdb	TM163_Epitope-3-N__Q8TC26	A	AF-Q8TC26-F1		Q8TC26	239	255		
+unfiltered/off_target/TM9SF3__Q9HD45.pdb	TM9SF3__Q9HD45	A	AF-Q9HD45-F1		Q9HD45	29	223		
+unfiltered/off_target/TMEM108__Q6UXF1.pdb	TMEM108__Q6UXF1	A	AF-Q6UXF1-F1		Q6UXF1	490	575		
+unfiltered/off_target/TMEM149__Q9H665.pdb	TMEM149__Q9H665	A	AF-Q9H665-F1		Q9H665	23	163		
+unfiltered/off_target/TMEM91__Q6ZNR0.pdb	TMEM91__Q6ZNR0	A	AF-Q6ZNR0-F1		Q6ZNR0	1	97		
+unfiltered/off_target/TMG2_Epitope-1__O14669.pdb	TMG2_Epitope-1__O14669	A	AF-O14669-F1		O14669	50	109		
+unfiltered/off_target/TMM44_Epitope-1-N__Q2T9K0.pdb	TMM44_Epitope-1-N__Q2T9K0	A	AF-Q2T9K0-F1		Q2T9K0	1	29		
+unfiltered/off_target/TSLP__Q969D9.pdb	TSLP__Q969D9	A	5J12	5J12	Q969D9	29	154		
+unfiltered/off_target/ZNRF3_Epitope-1__Q9ULT6.pdb	ZNRF3_Epitope-1__Q9ULT6	A	8G4Y	8G4Y	Q9ULT6	4	156		

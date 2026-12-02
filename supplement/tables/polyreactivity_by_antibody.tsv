@@ -1,0 +1,17 @@
+antibody	class	epitope_scored	PSR	HIC	pair_count	high_psr	high_hic
+aducanumab	Amyloid-directed	False	0.504311434468	8.46	5	True	False
+donanemab	Amyloid-directed	False	0.691545314835	9.286	5	True	False
+gantenerumab	Amyloid-directed	False	0.532670290493	8.571	44	True	False
+lecanemab	Amyloid-directed	False	0.582202785078	9.681	6	True	False
+ociperlimab	Main similarity group	True	0.655059773212	11.584	2	True	True
+atezolizumab	No qualifying similarity	True	0.329835162032	12.747	2	False	True
+bimagrumab	No qualifying similarity	True	0.704360182293	10.067	1	True	False
+balstilimab	No qualifying similarity	False	0.476611473594	10.073	2	True	False
+brentuximab-vedotin	No qualifying similarity	False	0.19	12.224	1	False	True
+cobolimab	No qualifying similarity	False	0.473781435692	9.504	2	True	False
+eptinezumab	No qualifying similarity	False	0.466511210987	12.176	1	True	True
+felzartamab	No qualifying similarity	False	0.47032865617	9.885	2	True	False
+fezakinumab	No qualifying similarity	False	0.196931873725	11.928	1	False	True
+fremanezumab	No qualifying similarity	False	0.106803659832	13.785	1	False	True
+ianalumab	No qualifying similarity	False	0.883060117269	10.074	3	True	False
+oleclumab	No qualifying similarity	False	0.469950804795	10.381	1	True	False

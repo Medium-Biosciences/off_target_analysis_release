@@ -1,0 +1,780 @@
+diff --git a/src/cli/main.rs b/src/cli/main.rs
+index 49ad4b1..ec26074 100644
+--- a/src/cli/main.rs
++++ b/src/cli/main.rs
+@@ -25,6 +25,18 @@ options:
+ 
+ fn parse_arg() -> Result<AppArgs, Box<dyn std::error::Error>> {
+     let mut args = pico_args::Arguments::from_env();
++    if args.contains("--complete-motif") {
++        std::env::set_var("FOLDDISCO_COMPLETE_MOTIF", "1");
++    }
++    // REAP assignment extension: explicit controls, disabled unless requested.
++    if let Some(radius) = args.opt_value_from_str::<_, f32>("--assignment-distance")? {
++        if !radius.is_finite() || radius <= 0.0 { return Err("assignment distance must be positive".into()); }
++        std::env::set_var("FOLDDISCO_ASSIGNMENT_DISTANCE", radius.to_string());
++    }
++    if let Some(seeds) = args.opt_value_from_str::<_, usize>("--assignment-seeds")? {
++        if seeds == 0 { return Err("assignment seed budget must be positive".into()); }
++        std::env::set_var("FOLDDISCO_ASSIGNMENT_SEEDS", seeds.to_string());
++    }
+     match args
+         .subcommand()
+         .expect("Failed to parse subcommand")
+diff --git a/src/cli/workflows/query_pdb.rs b/src/cli/workflows/query_pdb.rs
+index 8e471c3..d13b04e 100644
+--- a/src/cli/workflows/query_pdb.rs
++++ b/src/cli/workflows/query_pdb.rs
+@@ -123,6 +123,11 @@ display options:
+                                   - Example: --sort-by tm_score,rmsd or --sort-by idf:desc
+  --chain-sep                      Always write residues as CHAIN_RESIDUE (A_21). Otherwise `_` is used only
+                                   for multi-character or numeric chains. -q accepts both
++ --assignment-distance <FLOAT>   REAP experimental: require every returned residue's CA+CB RMS error
++                                  <= this radius in a single least-squares rigid pose; disables CA rescue
++ --assignment-seeds <INT>         REAP deterministic seed-pose budget [256]; only with assignment-distance
++ --complete-motif                 REAP opt-in: extend each coherent pose to all query/target residues;
++                                  requires assignment-distance and explicit :X on every query residue
+  --skip-ca-match                  Print matching residues before C-alpha distance check
+  --partial-fit                    Superposition will find the best aligning substructure using LMS (Least Median of Squares)
+  --superpose                      Print U, T, CA of matching residues
+@@ -472,6 +477,16 @@ pub fn query_pdb(env: AppArgs) {
+                 );
+                 
+                 let (query_residues, aa_substitutions) = parse_query_string(&query_string, query_structure.chains[0]);
++                if std::env::var("FOLDDISCO_COMPLETE_MOTIF").as_deref() == Ok("1") {
++                    assert!(std::env::var("FOLDDISCO_ASSIGNMENT_DISTANCE").is_ok(),
++                        "--complete-motif requires --assignment-distance");
++                    assert!(!query_residues.is_empty() && aa_substitutions.len()==query_residues.len()
++                        && aa_substitutions.iter().all(|entry| entry.as_ref().map(|aa|
++                            (0..20u8).all(|x| aa.contains(&x))).unwrap_or(false)),
++                        "--complete-motif currently requires an explicit :X wildcard on every query residue; exact/restricted-AA completion is unsupported");
++                    assert!(!partial_fit, "--complete-motif does not support --partial-fit");
++                }
++
+                 
+                 let residue_count = if query_residues.is_empty() {
+                     query_structure.num_residues
+diff --git a/src/controller/query.rs b/src/controller/query.rs
+index c3c1bd7..152c2a0 100644
+--- a/src/controller/query.rs
++++ b/src/controller/query.rs
+@@ -19,7 +19,7 @@ use crate::structure::core::CompactStructure;
+ 
+ /// Ceiling on hashes generated for one residue pair. Substitutions multiply with the
+ /// geometric neighbourhood; enumeration is nearest-first, so the cut drops the farthest.
+-pub const MAX_HASHES_PER_PAIR: usize = 4096;
++pub const MAX_HASHES_PER_PAIR: usize = 65536;
+ 
+ /// Score factor per substituted residue in a hash, so exact matches rank first.
+ /// Chosen in docs/feature_evaluation.md §14.
+@@ -45,7 +45,19 @@ impl QueryHash {
+     }
+ }
+ 
+-pub type QueryHashMap = HashMap<GeometricHash, QueryHash>;
++/// Keep all query-edge identities: coarse hash collisions must not erase mappings.
++#[derive(Debug, Clone, Default)]
++pub struct QueryHashMap {
++    entries: HashMap<GeometricHash, QueryHash>,
++    pub pairs: HashMap<GeometricHash, Vec<(usize, usize)>>,
++}
++impl std::ops::Deref for QueryHashMap {
++    type Target = HashMap<GeometricHash, QueryHash>;
++    fn deref(&self) -> &Self::Target { &self.entries }
++}
++impl std::ops::DerefMut for QueryHashMap {
++    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.entries }
++}
+ 
+ /// IDF of `hash` in `index`: log2(total structures / structures with the hash); 0 if absent.
+ pub fn calculate_idf_for_hash(
+@@ -109,6 +121,8 @@ fn insert_binned_hash(
+ }
+ 
+ fn insert_if_heavier(hash_collection: &mut QueryHashMap, hash: GeometricHash, value: QueryHash) {
++    let pairs = hash_collection.pairs.entry(hash).or_default();
++    if !pairs.contains(&value.pair) { pairs.push(value.pair); }
+     match hash_collection.get(&hash) {
+         Some(old) if (old.weight, old.observed) >= (value.weight, value.observed) => {}
+         _ => { hash_collection.insert(hash, value); }
+@@ -190,7 +204,7 @@ fn make_query_map_from_structure(
+     index: &Option<&FolddiscoIndex>,
+     total_structures: f32,
+ ) -> (QueryHashMap, Vec<usize>, HashMap<(u8, u8), Vec<(f32, usize)>>) {
+-    let mut hash_collection = HashMap::default();
++    let mut hash_collection = QueryHashMap::default();
+     let mut observed_distance_map: HashMap<(u8, u8), Vec<(f32, usize)>> = HashMap::default();
+     
+     // Convert residue indices to vector indices
+diff --git a/src/controller/retrieve.rs b/src/controller/retrieve.rs
+index 3d14746..2f0691d 100644
+--- a/src/controller/retrieve.rs
++++ b/src/controller/retrieve.rs
+@@ -198,6 +198,7 @@ pub fn retrieval_wrapper_for_foldcompdb(
+     // Connected components of the hit graph; naive, partial matches are handled poorly
+     let graph = create_index_graph(&indices_found);
+     let connected = connected_components_with_given_node_count(&graph, node_count);
++    let completion = MotifCompletion::from_environment(query_structure, &compact, all_query_indices);
+     
+     let output: Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32,
+                      Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)> = connected.par_iter().map(|component| {
+@@ -214,9 +215,17 @@ pub fn retrieval_wrapper_for_foldcompdb(
+         let node_count = subgraph.node_count();
+         
+         // Find mapping between query residues and retrieved residues
+-        let (query_indices, retrieved_indices) = map_query_and_retrieved_residues(
+-            &subgraph, query_map, node_count, &query_symmetry_map,
+-        );
++        let coherent = std::env::var("FOLDDISCO_ASSIGNMENT_DISTANCE").ok()
++            .map(|s| s.parse::<f32>().expect("Invalid FOLDDISCO_ASSIGNMENT_DISTANCE"));
++        let (query_indices, retrieved_indices) = if let Some(radius) = coherent {
++            coherent_residue_assignment(&subgraph, query_map, query_structure, &compact, radius)
++        } else {
++            map_query_and_retrieved_residues(&subgraph, query_map, node_count, &query_symmetry_map)
++        };
++
++        let (query_indices, retrieved_indices) = if let Some(ref completion) = completion {
++            completion.extend(&query_indices, &retrieved_indices)
++        } else { (query_indices, retrieved_indices) };
+ 
+         let retrieved_indices_set: HashSet<usize> = retrieved_indices.iter().cloned().collect();
+         let subgraph_idf = calculate_subgraph_idf(&subgraph, query_map, &retrieved_indices_set);
+@@ -250,7 +259,12 @@ pub fn retrieval_wrapper_for_foldcompdb(
+                 } else {
+                     // Rare: replace the previous entry
+                     if let Some(prev_pos) = retrieved_indices_scanned.iter().position(|&x| x == retrieved_index) {
+-                        res_vec[prev_pos] = None;
++                        // prev_pos indexes matched residues, whereas res_vec
++                        // includes unmatched query positions. Clear the actual
++                        // previous query position before replacing its mapping.
++                        let previous_query = query_indices_scanned[prev_pos];
++                        let output_pos = all_query_indices.iter().position(|&q| q == previous_query).unwrap();
++                        res_vec[output_pos] = None;
+                         res_vec.push(Some((chain, res_ind)));
+                         query_indices_scanned.remove(prev_pos);
+                         retrieved_indices_scanned.remove(prev_pos);
+@@ -262,7 +276,7 @@ pub fn retrieval_wrapper_for_foldcompdb(
+                 }
+             } else {
+                 res_vec_from_hash.push(None);
+-                if candidate_pair_map.contains_key(&i) {
++                if coherent.is_none() && candidate_pair_map.contains_key(&i) {
+                     let pairs = candidate_pair_map.get(&i).unwrap().clone();
+                     pairs_vec.clear();
+                     pairs_vec.extend(pairs);
+@@ -315,7 +329,7 @@ pub fn retrieval_wrapper_for_foldcompdb(
+          res_vec, rmsd, u_mat, t_mat, ca_coords, metrics, subgraph_idf)
+     }).collect();
+     let (result_from_hash, result): (Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)>,
+-        Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)>) = output.into_iter().map(|(a, b, c, d, e, f, g, h, i, j, k, l, m, n)| {
++        Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)>) = output.into_iter().filter(|row| row.0.iter().any(|p| p.is_some())).map(|(a, b, c, d, e, f, g, h, i, j, k, l, m, n)| {
+         ((a, b, c, d, e, f, g), (h, i, j, k, l, m, n))
+     }).unzip();
+     let (max_matching_node_count, min_rmsd_with_max_match, min_drmsd_with_max_match) =
+@@ -364,6 +378,7 @@ pub fn retrieval_wrapper(
+     // Connected components of the hit graph; naive, partial matches are handled poorly
+     let graph = create_index_graph(&indices_found);
+     let connected = connected_components_with_given_node_count(&graph, node_count);
++    let completion = MotifCompletion::from_environment(query_structure, &compact, all_query_indices);
+ 
+ // Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>)>
+     let output: Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32,
+@@ -382,9 +397,17 @@ pub fn retrieval_wrapper(
+         let node_count = subgraph.node_count();
+         
+         // Find mapping between query residues and retrieved residues
+-        let (query_indices, retrieved_indices) = map_query_and_retrieved_residues(
+-            &subgraph, query_map, node_count, &query_symmetry_map,
+-        );
++        let coherent = std::env::var("FOLDDISCO_ASSIGNMENT_DISTANCE").ok()
++            .map(|s| s.parse::<f32>().expect("Invalid FOLDDISCO_ASSIGNMENT_DISTANCE"));
++        let (query_indices, retrieved_indices) = if let Some(radius) = coherent {
++            coherent_residue_assignment(&subgraph, query_map, query_structure, &compact, radius)
++        } else {
++            map_query_and_retrieved_residues(&subgraph, query_map, node_count, &query_symmetry_map)
++        };
++
++        let (query_indices, retrieved_indices) = if let Some(ref completion) = completion {
++            completion.extend(&query_indices, &retrieved_indices)
++        } else { (query_indices, retrieved_indices) };
+ 
+         let retrieved_indices_set: HashSet<usize> = retrieved_indices.iter().cloned().collect();
+         let subgraph_idf = calculate_subgraph_idf(&subgraph, query_map, &retrieved_indices_set);
+@@ -418,7 +441,12 @@ pub fn retrieval_wrapper(
+                 } else {
+                     // Rare: replace the previous entry
+                     if let Some(prev_pos) = retrieved_indices_scanned.iter().position(|&x| x == retrieved_index) {
+-                        res_vec[prev_pos] = None;
++                        // prev_pos indexes matched residues, whereas res_vec
++                        // includes unmatched query positions. Clear the actual
++                        // previous query position before replacing its mapping.
++                        let previous_query = query_indices_scanned[prev_pos];
++                        let output_pos = all_query_indices.iter().position(|&q| q == previous_query).unwrap();
++                        res_vec[output_pos] = None;
+                         res_vec.push(Some((chain, res_ind)));
+                         query_indices_scanned.remove(prev_pos);
+                         retrieved_indices_scanned.remove(prev_pos);
+@@ -430,7 +458,7 @@ pub fn retrieval_wrapper(
+                 }
+             } else {
+                 res_vec_from_hash.push(None);
+-                if candidate_pair_map.contains_key(&i) {
++                if coherent.is_none() && candidate_pair_map.contains_key(&i) {
+                     let pairs = candidate_pair_map.get(&i).unwrap();
+                     let mut max_count = 0usize;
+                     for (j, k) in pairs {
+@@ -482,7 +510,7 @@ pub fn retrieval_wrapper(
+          res_vec, rmsd, u_mat, t_mat, ca_coords, metrics, subgraph_idf)
+         }).collect();
+     let (result_from_hash, result): (Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)>, 
+-        Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)>) = output.into_iter().map(|(a, b, c, d, e, f, g, h, i, j, k, l, m, n)| {
++        Vec<(Vec<ResidueMatch>, f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics, f32)>) = output.into_iter().filter(|row| row.0.iter().any(|p| p.is_some())).map(|(a, b, c, d, e, f, g, h, i, j, k, l, m, n)| {
+         ((a, b, c, d, e, f, g), (h, i, j, k, l, m, n))
+     }).unzip();
+     let (max_matching_node_count, min_rmsd_with_max_match, min_drmsd_with_max_match) =
+@@ -632,7 +660,8 @@ pub fn map_query_and_retrieved_residues(
+         let (i, j) = retrieved.edge_endpoints(edge).unwrap();
+         let hash = retrieved[edge];
+         
+-        if let Some(&QueryHash { pair: (query_i, query_j), .. }) = query_map.get(&hash) {
++        let fallback = query_map.get(&hash).map(|h| vec![h.pair]).unwrap_or_default();
++        for &(query_i, query_j) in query_map.pairs.get(&hash).unwrap_or(&fallback) {
+             let is_symmetric = *query_symmetry_map.get(&hash).unwrap();
+             
+             let pairs = if is_symmetric {
+@@ -701,6 +730,111 @@ pub fn map_query_and_retrieved_residues(
+     (query_indices, retrieved_indices)
+ }
+ 
++/// Experimental coherent assignment. Each seed is an actual query/target hash
++/// edge, not an arbitrary external alignment. All reported pairs must agree with
++/// one rigid transform. The radius is explicit; legacy rescue is disabled.
++fn coherent_residue_assignment(
++    graph: &Graph<usize, GeometricHash>, query_map: &QueryHashMap,
++    query: &CompactStructure, target: &CompactStructure, radius: f32,
++) -> (Vec<usize>, Vec<usize>) {
++    assert!(radius.is_finite() && radius > 0.0);
++    let mut seeds = BTreeSet::new();
++    let mut candidates = BTreeSet::new();
++    for e in graph.edge_indices() {
++        let (u,v) = graph.edge_endpoints(e).unwrap();
++        let (ri,rj) = (graph[u],graph[v]);
++        let fallback = query_map.get(&graph[e]).map(|h| vec![h.pair]).unwrap_or_default();
++        for &(qi,qj) in query_map.pairs.get(&graph[e]).unwrap_or(&fallback) {
++            seeds.insert((qi,qj,ri,rj));
++            candidates.insert((qi,ri)); candidates.insert((qj,rj));
++            if graph[e].is_symmetric() {
++                seeds.insert((qi,qj,rj,ri));
++                candidates.insert((qi,rj)); candidates.insert((qj,ri));
++            }
++        }
++    }
++    if seeds.is_empty() { return (vec![],vec![]); }
++    let qids: Vec<_> = candidates.iter().map(|p|p.0).collect::<BTreeSet<_>>().into_iter().collect();
++    let rids: Vec<_> = candidates.iter().map(|p|p.1).collect::<BTreeSet<_>>().into_iter().collect();
++    let qc: Vec<_> = qids.iter().map(|&i|[query.get_ca(i).unwrap().to_array(),query.get_cb(i).unwrap().to_array()]).collect();
++    let rc: Vec<_> = rids.iter().map(|&i|[target.get_ca(i).unwrap().to_array(),target.get_cb(i).unwrap().to_array()]).collect();
++    let possible: Vec<_> = candidates.iter().map(|(q,r)|(qids.binary_search(q).unwrap(),rids.binary_search(r).unwrap())).collect();
++    let transform = |p:[f32;3], rot:[[f32;3];3], tr:[f32;3]| -> [f32;3] {
++        std::array::from_fn(|i|tr[i]+(0..3).map(|j|rot[i][j]*p[j]).sum::<f32>())
++    };
++    let pair_error = |q:usize,r:usize,rot:[[f32;3];3],tr:[f32;3]| -> f32 {
++        (0..2).map(|a| {let p=transform(rc[r][a],rot,tr);
++            (0..3).map(|i|(p[i]-qc[q][a][i]).powi(2)).sum::<f32>()}).sum::<f32>()/2.0
++    };
++    let fit = |pairs:&Vec<(usize,usize)>| {
++        let fixed:Vec<_>=pairs.iter().flat_map(|(q,_)|qc[*q]).collect();
++        let moving:Vec<_>=pairs.iter().flat_map(|(_,r)|rc[*r]).collect();
++        crate::structure::kabsch::kabsch(&moving,&fixed,2).unwrap()
++    };
++    // Deterministic augmenting paths maximize cardinality at this pose. Nearest
++    // eligible edges are tried first; no residue is assigned more than once.
++    fn augment(q:usize, edges:&Vec<Vec<(usize,f32)>>, seen:&mut Vec<bool>, owner:&mut Vec<Option<usize>>) -> bool {
++        for &(r,_) in &edges[q] {
++            if seen[r] {continue;} seen[r]=true;
++            if owner[r].is_none() || augment(owner[r].unwrap(),edges,seen,owner) {
++                owner[r]=Some(q);return true;
++            }
++        } false
++    }
++    let assign = |rot:[[f32;3];3],tr:[f32;3]| {
++        let mut edges=vec![vec![];qids.len()];
++        for &(q,r) in &possible {let d=pair_error(q,r,rot,tr);if d<=radius*radius {edges[q].push((r,d));}}
++        for edge in &mut edges {edge.sort_by(|a,b|a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));}
++        let mut order:Vec<_>=(0..qids.len()).collect();
++        order.sort_by_key(|&q|(edges[q].len(),q));
++        let mut owner=vec![None;rids.len()];
++        for q in order {augment(q,&edges,&mut vec![false;rids.len()],&mut owner);}
++        let mut pairs:Vec<_>=owner.into_iter().enumerate().filter_map(|(r,q)|q.map(|q|(q,r))).collect();
++        pairs.sort();pairs
++    };
++    let mut poses=Vec::new();
++    for (qi,qj,ri,rj) in seeds {
++        let pairs=vec![(qids.binary_search(&qi).unwrap(),rids.binary_search(&ri).unwrap()),
++                      (qids.binary_search(&qj).unwrap(),rids.binary_search(&rj).unwrap())];
++        let (rot,tr,rms)=fit(&pairs);
++        if rms <= radius {poses.push((rms,pairs,rot,tr));}
++    }
++    poses.sort_by(|a,b|a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
++    // Round-robin over query edges so short, easily fitted pairs cannot exhaust
++    // the seed budget before spatially separated query edges are considered.
++    let mut ranks: HashMap<(usize,usize),usize> = HashMap::default();
++    let mut diversified: Vec<_> = poses.into_iter().map(|pose| {
++        let key=(pose.1[0].0,pose.1[1].0);
++        let rank=ranks.entry(key).or_default();let old=*rank;*rank+=1;(old,pose)
++    }).collect();
++    diversified.sort_by(|a,b|a.0.cmp(&b.0).then(a.1.0.total_cmp(&b.1.0)).then(a.1.1.cmp(&b.1.1)));
++    let poses: Vec<_> = diversified.into_iter().map(|(_,pose)|pose).collect();
++    let cap=std::env::var("FOLDDISCO_ASSIGNMENT_SEEDS").ok().map(|s|s.parse::<usize>().unwrap()).unwrap_or(256);
++    let mut best:Vec<(usize,usize)>=vec![];let mut best_rms=f32::INFINITY;
++    for (_,_,mut rot,mut tr) in poses.into_iter().take(cap) {
++        let mut previous=vec![];
++        for _ in 0..10 {
++            let mut pairs=assign(rot,tr);
++            if pairs.len()<2 {break;}
++            // Fitting can move a boundary residue outside the radius. Refit the
++            // supported subset until every returned residue passes the final pose.
++            loop {
++                (rot,tr,_)=fit(&pairs);
++                let valid:Vec<_>=pairs.iter().copied().filter(|&(q,r)|pair_error(q,r,rot,tr)<=radius*radius).collect();
++                if valid.len()==pairs.len() {break;}
++                pairs=valid;if pairs.len()<2 {break;}
++            }
++            if pairs.len()<2 {break;}
++            let rms=fit(&pairs).2;
++            if pairs.len()>best.len() || (pairs.len()==best.len() && (rms<best_rms || (rms==best_rms && pairs<best))) {
++                best=pairs.clone();best_rms=rms;
++            }
++            if pairs==previous {break;}previous=pairs;
++        }
++    }
++    best.into_iter().map(|(q,r)|(qids[q],rids[r])).unzip()
++}
++
+ /// Sum of weighted query IDFs over the subgraph's edges. Edges from substituted or
+ /// neighbouring-bin hashes count only between `matched` residues, so a large component of
+ /// similar residues adds nothing.
+@@ -768,6 +902,7 @@ pub fn rmsd_with_calpha_and_rottran(
+     compact1: &CompactStructure, compact2: &CompactStructure, 
+     index1: &Vec<usize>, index2: &Vec<usize>, lms: bool
+ ) -> (f32, [[f32; 3]; 3], [f32; 3], Vec<Coordinate>, StructureSimilarityMetrics) {
++    if index1.is_empty() { return (f32::INFINITY, [[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]], [0.;3], vec![], StructureSimilarityMetrics::new()); }
+ 
+     let coord_vec1: Vec<Coordinate> = index1.iter().map(
+         |&i| (compact1.ca_vector.get_coord(i).unwrap(), compact1.cb_vector.get_coord(i).unwrap())
+@@ -977,4 +1112,343 @@ mod tests {
+         assert!(drmsd > 1.0, "drmsd {}", drmsd);
+         assert!(worst >= 3.0 - 1e-3, "worst {}", worst);
+     }
+-}
+\ No newline at end of file
++}
++
++// REAP opt-in motif completion. Appended to controller/retrieve.rs by the saved
++// patch builder. The original hash search and coherent assignment are unchanged.
++// Completion uses one pose for every residue and never independently moves islands.
++struct MotifCompletion {
++    qids: Vec<usize>,
++    rids: Vec<usize>,
++    qc: Vec<[[f32; 3]; 2]>,
++    rc: Vec<[[f32; 3]; 2]>,
++    grid: HashMap<(i32, i32, i32), Vec<usize>>,
++    cell: f32,
++    radius: f32,
++}
++
++impl MotifCompletion {
++    fn new(query: &CompactStructure, target: &CompactStructure, all_query: &[usize], radius: f32) -> Self {
++        assert!(radius.is_finite() && radius > 0.0);
++        let qids: Vec<_> = all_query.iter().copied().filter(|&i|
++            query.get_ca(i).is_some() && query.get_cb(i).is_some())
++            .collect::<BTreeSet<_>>().into_iter().collect();
++        let rids: Vec<_> = (0..target.num_residues).filter(|&i|
++            target.get_ca(i).is_some() && target.get_cb(i).is_some()).collect();
++        let qc = qids.iter().map(|&i| [query.get_ca(i).unwrap().to_array(), query.get_cb(i).unwrap().to_array()]).collect();
++        let rc: Vec<_> = rids.iter().map(|&i| [target.get_ca(i).unwrap().to_array(), target.get_cb(i).unwrap().to_array()]).collect();
++        // CA error cannot exceed sqrt(2)*radius when the mean CA+CB squared
++        // error is <= radius^2. Padding protects the spatial prefilter only;
++        // final acceptance uses the unchanged radius without this padding.
++        let cell = radius * std::f32::consts::SQRT_2 + 0.01;
++        let mut grid: HashMap<_, Vec<_>> = HashMap::default();
++        for (i, atoms) in rc.iter().enumerate() {
++            let p = atoms[0];
++            grid.entry(((p[0]/cell).floor() as i32, (p[1]/cell).floor() as i32,
++                        (p[2]/cell).floor() as i32)).or_default().push(i);
++        }
++        Self { qids, rids, qc, rc, grid, cell, radius }
++    }
++
++    fn from_environment(query: &CompactStructure, target: &CompactStructure, all_query: &[usize]) -> Option<Self> {
++        if std::env::var("FOLDDISCO_COMPLETE_MOTIF").as_deref() != Ok("1") { return None; }
++        let radius = std::env::var("FOLDDISCO_ASSIGNMENT_DISTANCE")
++            .expect("complete-motif requires assignment-distance").parse::<f32>().unwrap();
++        Some(Self::new(query, target, all_query, radius))
++    }
++
++    fn fit(&self, pairs: &[(usize,usize)]) -> Option<([[f32;3];3],[f32;3],f32)> {
++        if pairs.len() < 2 { return None; }
++        let fixed: Vec<_> = pairs.iter().flat_map(|(q,_)| self.qc[*q]).collect();
++        let moving: Vec<_> = pairs.iter().flat_map(|(_,r)| self.rc[*r]).collect();
++        let pose = crate::structure::kabsch::kabsch(&moving, &fixed, 2)?;
++        if !pose.2.is_finite() || !pose.0.iter().flatten().chain(pose.1.iter()).all(|x| x.is_finite()) { return None; }
++        Some(pose)
++    }
++
++    fn error(&self, q: usize, r: usize, rot: [[f32;3];3], tr: [f32;3]) -> f32 {
++        (0..2).map(|a| (0..3).map(|i| {
++            let p = tr[i] + (0..3).map(|j| rot[i][j]*self.rc[r][a][j]).sum::<f32>();
++            (p-self.qc[q][a][i]).powi(2)
++        }).sum::<f32>()).sum::<f32>() / 2.0
++    }
++
++    fn edges(&self, rot: [[f32;3];3], tr: [f32;3], use_grid: bool) -> Vec<Vec<(usize,f32)>> {
++        let mut edges = vec![vec![]; self.qids.len()];
++        let ortho_error = (0..3).flat_map(|i| (0..3).map(move |j|
++            ((0..3).map(|k| rot[k][i]*rot[k][j]).sum::<f32>() - if i==j {1.0} else {0.0}).abs()
++        )).fold(0.0f32, f32::max);
++        for q in 0..self.qids.len() {
++            let mut nearby = Vec::new();
++            if use_grid && ortho_error < 0.00001 {
++                // Invert target->query pose to query the immutable target grid.
++                let inverse: [f32;3] = std::array::from_fn(|j|
++                    (0..3).map(|i| rot[i][j]*(self.qc[q][0][i]-tr[i])).sum::<f32>());
++                let key = ((inverse[0]/self.cell).floor() as i32,
++                           (inverse[1]/self.cell).floor() as i32,
++                           (inverse[2]/self.cell).floor() as i32);
++                for dx in -1..=1 { for dy in -1..=1 { for dz in -1..=1 {
++                    if let Some(ids) = self.grid.get(&(key.0+dx,key.1+dy,key.2+dz)) { nearby.extend(ids); }
++                } } }
++            } else {
++                // A pathological native rotation must not make the acceleration
++                // silently omit candidates. This does not alter the native fit.
++                nearby.extend(0..self.rids.len());
++            }
++            for r in nearby {
++                let d = self.error(q,r,rot,tr);
++                if d <= self.radius*self.radius { edges[q].push((r,d)); }
++            }
++            edges[q].sort_by(|a,b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)));
++        }
++        edges
++    }
++
++    fn assign(&self, rot: [[f32;3];3], tr: [f32;3]) -> Vec<(usize,usize)> {
++        fn augment(q: usize, edges: &[Vec<(usize,f32)>], seen: &mut [bool], owner: &mut [Option<usize>]) -> bool {
++            for &(r,_) in &edges[q] {
++                if seen[r] { continue; } seen[r]=true;
++                if owner[r].is_none() || augment(owner[r].unwrap(),edges,seen,owner) { owner[r]=Some(q); return true; }
++            }
++            false
++        }
++        let edges = self.edges(rot,tr,true);
++        let mut order: Vec<_> = (0..self.qids.len()).collect();
++        order.sort_by_key(|&q| (edges[q].len(),self.qids[q]));
++        let mut owner = vec![None; self.rids.len()];
++        for q in order { augment(q,&edges,&mut vec![false;self.rids.len()],&mut owner); }
++        let mut pairs: Vec<_> = owner.into_iter().enumerate().filter_map(|(r,q)| q.map(|q| (q,r))).collect();
++        pairs.sort(); pairs
++    }
++
++    fn extend(&self, original_q: &[usize], original_r: &[usize]) -> (Vec<usize>,Vec<usize>) {
++        assert_eq!(original_q.len(),original_r.len());
++        let original: Vec<_> = original_q.iter().zip(original_r).map(|(q,r)|
++            (self.qids.binary_search(q).unwrap(),self.rids.binary_search(r).unwrap())).collect();
++        let Some((mut rot,mut tr,initial_rmsd)) = self.fit(&original) else {
++            return (original_q.to_vec(),original_r.to_vec());
++        };
++        let mut best=original.clone(); let mut best_rmsd=initial_rmsd; let mut previous=original;
++        // Same refinement bound as the current prototype; no new seed search.
++        for _ in 0..10 {
++            let mut pairs=self.assign(rot,tr);
++            if pairs.len()<2 { break; }
++            let mut valid_pose=None;
++            loop {
++                let Some(pose)=self.fit(&pairs) else {break;};
++                let valid: Vec<_> = pairs.iter().copied().filter(|&(q,r)|
++                    self.error(q,r,pose.0,pose.1)<=self.radius*self.radius).collect();
++                if valid.len()==pairs.len() {valid_pose=Some(pose);break;}
++                pairs=valid;if pairs.len()<2 {break;}
++            }
++            let Some(pose)=valid_pose else {break;};
++            (rot,tr)=(pose.0,pose.1);
++            if pairs.len()>best.len() || (pairs.len()==best.len() &&
++                (pose.2<best_rmsd || (pose.2==best_rmsd && pairs<best))) {
++                best=pairs.clone();best_rmsd=pose.2;
++            }
++            if pairs==previous {break;} previous=pairs;
++        }
++        best.into_iter().map(|(q,r)| (self.qids[q],self.rids[r])).unzip()
++    }
++}
++
++// Appended to a disposable copy of controller/retrieve.rs by the validation runner.
++// Tests the actual private implementation with known geometric correspondences.
++#[cfg(test)]
++mod prototype_validation {
++    use super::*;
++    use crate::structure::coordinate::CarbonCoordinateVector;
++
++    fn structure(points: &[[f32; 3]], rotated: bool) -> CompactStructure {
++        let mut ca = CarbonCoordinateVector::new();
++        let mut cb = CarbonCoordinateVector::new();
++        let mut n = CarbonCoordinateVector::new();
++        let transform = |p: [f32; 3]| if rotated {
++            [-p[1]+17.0, p[0]-11.0, p[2]+5.0]
++        } else {p};
++        for (i, p) in points.iter().enumerate() {
++            let b = [p[0]+0.4+(i as f32)*0.03, p[1]+1.2, p[2]-0.5];
++            let nn = [p[0]-0.8, p[1]+0.6, p[2]+0.3];
++            let a=transform(*p); let b=transform(b); let nn=transform(nn);
++            ca.push(&Coordinate::new(a[0],a[1],a[2]));
++            cb.push(&Coordinate::new(b[0],b[1],b[2]));
++            n.push(&Coordinate::new(nn[0],nn[1],nn[2]));
++        }
++        CompactStructure {num_chains:1, chains:vec![ChainId::from_byte(b'A')],
++            chain_per_residue:vec![ChainId::from_byte(b'A');points.len()],
++            num_residues:points.len(),residue_serial:(1..=points.len() as u64).collect(),
++            residue_name:vec![*b"ALA";points.len()],n_vector:n,ca_vector:ca,cb_vector:cb,
++            b_factors:vec![100.0;points.len()]}
++    }
++
++    fn points() -> Vec<[f32;3]> {
++        vec![[0.,0.,0.],[3.,1.,2.],[5.,-3.,1.],[2.,5.,-2.],
++             [-4.,2.,6.],[8.,5.,3.],[-2.,-6.,-3.],[7.,-4.,8.]]
++    }
++
++    // A deliberately shared symmetric hash exercises preservation of all candidate
++    // query edges; coordinates, not hidden residue labels, must disambiguate it.
++    fn candidates(nquery: usize, ntarget: usize) -> (Graph<usize,GeometricHash>,QueryHashMap) {
++        let hash=GeometricHash::from_u32(0,HashType::PDBTrRosetta);
++        assert!(hash.is_symmetric());
++        let mut graph=Graph::new();
++        let nodes:Vec<_>=(0..ntarget).map(|i|graph.add_node(i)).collect();
++        for i in 0..ntarget { for j in i+1..ntarget {graph.add_edge(nodes[i],nodes[j],hash);} }
++        let mut map=QueryHashMap::default();
++        map.insert(hash,QueryHash {pair:(0,1),weight:1.,idf:1.,observed:true});
++        map.pairs.insert(hash,(0..nquery).flat_map(|i|(i+1..nquery).map(move |j|(i,j))).collect());
++        (graph,map)
++    }
++
++    fn validate(query: &CompactStructure, target: &CompactStructure, q: &[usize], t: &[usize], radius:f32) {
++        assert_eq!(q.len(),t.len());
++        assert_eq!(q.iter().collect::<BTreeSet<_>>().len(),q.len());
++        assert_eq!(t.iter().collect::<BTreeSet<_>>().len(),t.len());
++        if q.is_empty() {return;}
++        let fixed:Vec<_>=q.iter().flat_map(|&i|[query.get_ca(i).unwrap().to_array(),query.get_cb(i).unwrap().to_array()]).collect();
++        let moving:Vec<_>=t.iter().flat_map(|&i|[target.get_ca(i).unwrap().to_array(),target.get_cb(i).unwrap().to_array()]).collect();
++        let (rot,tr,rms)=crate::structure::kabsch::kabsch(&moving,&fixed,2).unwrap();
++        assert!(rms.is_finite());
++        for (a,b) in moving.chunks(2).zip(fixed.chunks(2)) {
++            let error:f32=(0..2).map(|k|(0..3).map(|i| {
++                let transformed=tr[i]+(0..3).map(|j|rot[i][j]*a[k][j]).sum::<f32>();
++                (transformed-b[k][i]).powi(2)
++            }).sum::<f32>()).sum::<f32>()/2.;
++            assert!(error.sqrt()<=radius+0.0001);
++        }
++    }
++
++    #[test]
++    fn exact_rigid_mapping_with_colliding_hashes() {
++        let p=points();let query=structure(&p,false);let target=structure(&p,true);
++        let (g,m)=candidates(p.len(),p.len());
++        let (q,t)=coherent_residue_assignment(&g,&m,&query,&target,0.01);
++        assert_eq!(q,(0..p.len()).collect::<Vec<_>>());assert_eq!(q,t);
++        validate(&query,&target,&q,&t,0.01);
++    }
++
++    #[test]
++    fn partial_target_retains_only_available_correct_residues() {
++        let p=points();let query=structure(&p,false);let target=structure(&p[..5],true);
++        let (g,m)=candidates(p.len(),5);
++        let (q,t)=coherent_residue_assignment(&g,&m,&query,&target,0.01);
++        assert_eq!(q,vec![0,1,2,3,4]);assert_eq!(q,t);
++        validate(&query,&target,&q,&t,0.01);
++    }
++
++    #[test]
++    fn inconsistent_outlier_is_rejected_after_refitting() {
++        let p=points();let mut moved=p.clone();moved[7]=[100.,200.,300.];
++        let query=structure(&p,false);let target=structure(&moved,true);let (g,m)=candidates(8,8);
++        let (q,t)=coherent_residue_assignment(&g,&m,&query,&target,0.05);
++        assert_eq!(q,(0..7).collect::<Vec<_>>());assert_eq!(q,t);
++        validate(&query,&target,&q,&t,0.05);
++    }
++
++    #[test]
++    fn no_candidate_edges_returns_no_match() {
++        let p=points();let query=structure(&p,false);let target=structure(&p,true);
++        let (q,t)=coherent_residue_assignment(&Graph::new(),&QueryHashMap::default(),&query,&target,3.);
++        assert!(q.is_empty()&&t.is_empty());
++    }
++
++    #[test]
++    fn deterministic_repeated_assignment() {
++        let p=points();let query=structure(&p,false);let target=structure(&p,true);let (g,m)=candidates(8,8);
++        let expected=coherent_residue_assignment(&g,&m,&query,&target,3.);
++        for _ in 0..5 {assert_eq!(coherent_residue_assignment(&g,&m,&query,&target,3.),expected);}
++        validate(&query,&target,&expected.0,&expected.1,3.);
++    }
++
++    #[test]
++    fn degenerate_coincident_geometry_does_not_panic() {
++        let p=vec![[0.,0.,0.];3];let mut query=structure(&p,false);let mut target=structure(&p,true);let (g,m)=candidates(3,3);
++        query.cb_vector=query.ca_vector.clone();target.cb_vector=target.ca_vector.clone();
++        let (q,t)=coherent_residue_assignment(&g,&m,&query,&target,3.);
++        validate(&query,&target,&q,&t,3.);
++    }
++}
++
++#[cfg(test)]
++mod completion_validation {
++    use super::*;
++    use crate::structure::coordinate::CarbonCoordinateVector;
++
++    fn structure(points: &[[f32;3]], rotated: bool) -> CompactStructure {
++        let mut ca=CarbonCoordinateVector::new();let mut cb=CarbonCoordinateVector::new();let mut n=CarbonCoordinateVector::new();
++        let transform=|p:[f32;3]| if rotated {[-p[1]+17.,p[0]-11.,p[2]+5.]} else {p};
++        for (i,p) in points.iter().enumerate() {
++            for (v,xyz) in [(&mut ca,*p),(&mut cb,[p[0]+0.4+(i as f32)*0.03,p[1]+1.2,p[2]-0.5]),
++                            (&mut n,[p[0]-0.8,p[1]+0.6,p[2]+0.3])] {
++                let x=transform(xyz);v.push(&Coordinate::new(x[0],x[1],x[2]));
++            }
++        }
++        CompactStructure {num_chains:1,chains:vec![ChainId::from_byte(b'A')],chain_per_residue:vec![ChainId::from_byte(b'A');points.len()],
++            num_residues:points.len(),residue_serial:(1..=points.len() as u64).collect(),residue_name:vec![*b"ALA";points.len()],
++            n_vector:n,ca_vector:ca,cb_vector:cb,b_factors:vec![100.;points.len()]}
++    }
++    fn points()->Vec<[f32;3]> {vec![[0.,0.,0.],[3.,1.,2.],[5.,-3.,1.],[2.,5.,-2.],
++        [48.,2.,6.],[53.,5.,3.],[100.,-6.,-3.],[7.,-4.,8.]]}
++    fn context(query:&CompactStructure,target:&CompactStructure)->MotifCompletion {
++        MotifCompletion::new(query,target,&(0..query.num_residues).collect::<Vec<_>>(),0.05)
++    }
++    fn check(c:&MotifCompletion,q:&[usize],r:&[usize]) {
++        assert_eq!(q.len(),r.len());assert_eq!(q.len(),q.iter().collect::<BTreeSet<_>>().len());
++        assert_eq!(r.len(),r.iter().collect::<BTreeSet<_>>().len());
++        let pairs:Vec<_>=q.iter().zip(r).map(|(q,r)|(c.qids.binary_search(q).unwrap(),c.rids.binary_search(r).unwrap())).collect();
++        if let Some(p)=c.fit(&pairs) {for (q,r) in pairs {assert!(c.error(q,r,p.0,p.1).sqrt()<=c.radius+0.0001);}}
++    }
++    #[test]
++    fn disconnected_groups_and_singleton_complete_under_one_pose() {
++        let p=points();let q=structure(&p,false);let r=structure(&p,true);let c=context(&q,&r);
++        let (qi,ri)=c.extend(&[0,1,2,3],&[0,1,2,3]);
++        assert_eq!(qi,(0..8).collect::<Vec<_>>());assert_eq!(qi,ri);check(&c,&qi,&ri);
++    }
++    #[test]
++    fn separately_movable_islands_are_not_merged() {
++        let p=points();let mut moved=p.clone();for i in 4..7 {moved[i][2]+=25.;}
++        let q=structure(&p,false);let r=structure(&moved,true);let c=context(&q,&r);
++        let (qi,ri)=c.extend(&[0,1,2,3],&[0,1,2,3]);
++        assert_eq!(qi,vec![0,1,2,3,7]);assert_eq!(qi,ri);check(&c,&qi,&ri);
++    }
++    #[test]
++    fn missing_residues_stay_missing_and_target_is_one_to_one() {
++        let p=points();let q=structure(&p,false);let r=structure(&p[..6],true);let c=context(&q,&r);
++        let (qi,ri)=c.extend(&[0,1,2],&[0,1,2]);assert_eq!(qi,(0..6).collect::<Vec<_>>());
++        assert_eq!(qi,ri);check(&c,&qi,&ri);
++    }
++    #[test]
++    fn respects_selected_query_indices_and_order() {
++        let p=points();let q=structure(&p,false);let r=structure(&p,true);
++        let c=MotifCompletion::new(&q,&r,&[6,2,1,0],0.05);
++        let (qi,ri)=c.extend(&[0,1,2],&[0,1,2]);assert_eq!(qi,vec![0,1,2,6]);assert_eq!(qi,ri);check(&c,&qi,&ri);
++    }
++    #[test]
++    fn empty_seed_is_not_fabricated_into_a_match() {
++        let p=points();let q=structure(&p,false);let r=structure(&p,true);let c=context(&q,&r);
++        assert_eq!(c.extend(&[],&[]),(vec![],vec![]));
++    }
++    #[test]
++    fn spatial_grid_matches_exhaustive_candidate_check() {
++        let p=points();let q=structure(&p,false);let r=structure(&p,true);
++        let c=MotifCompletion::new(&q,&r,&(0..8).collect::<Vec<_>>(),3.);
++        let pose=c.fit(&[(0,0),(1,1),(2,2)]).unwrap();
++        for offset in [-4.3,-3.,-0.01,0.,0.01,3.,4.3] {
++            let tr=[pose.1[0]+offset,pose.1[1]-offset,pose.1[2]+offset];
++            assert_eq!(c.edges(pose.0,tr,true),c.edges(pose.0,tr,false));
++        }
++    }
++    #[test]
++    fn repeated_completion_is_deterministic_and_never_loses_seed_coverage() {
++        let p=points();let q=structure(&p,false);let r=structure(&p,true);let c=context(&q,&r);
++        let expected=c.extend(&[0,1,2],&[0,1,2]);
++        for _ in 0..5 {let found=c.extend(&[0,1,2],&[0,1,2]);assert_eq!(found,expected);assert!(found.0.len()>=3);}
++    }
++    #[test]
++    fn coincident_geometry_is_finite_and_bijective() {
++        let p=vec![[0.,0.,0.];4];let mut q=structure(&p,false);let mut r=structure(&p,true);
++        q.cb_vector=q.ca_vector.clone();r.cb_vector=r.ca_vector.clone();let c=context(&q,&r);
++        let (qi,ri)=c.extend(&[0,1],&[0,1]);assert!(qi.len()>=2);check(&c,&qi,&ri);
++    }
++}
+diff --git a/src/structure/kabsch.rs b/src/structure/kabsch.rs
+index e48897f..6ca3165 100644
+--- a/src/structure/kabsch.rs
++++ b/src/structure/kabsch.rs
+@@ -280,16 +280,9 @@ pub fn kabsch(x: &[[f32; 3]], y: &[[f32; 3]], mode: u8) -> Option<([[f32; 3]; 3]
+             }
+             let sqrt_disc = disc.sqrt();
+             
+-            // Robust angle computation to avoid NaN from extreme values
+-            let d_ang = if g.abs() > 1e18 {  // Higher threshold for f64
+-                if g > 0.0 {
+-                    std::f64::consts::PI / 3.0
+-                } else {
+-                    0.0
+-                }
+-            } else {
+-                sqrt_disc.atan2(-g) / 3.0
+-            };
++            // atan2 is stable for finite f64 inputs. Do not snap large
++            // covariance invariants to an angle: that biases even identical fits.
++            let d_ang = sqrt_disc.atan2(-g) / 3.0;
+             
+             let cth = sqrth * d_ang.cos();
+             let sth = sqrth * SQRT3 * d_ang.sin();
+@@ -539,6 +532,16 @@ pub fn kabsch(x: &[[f32; 3]], y: &[[f32; 3]], mode: u8) -> Option<([[f32; 3]; 3]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn identical_and_rigid_large_covariance_regression() {
++        let fixed = [[0.0, 0.0, 0.0], [50.0, 0.0, 0.0],
++                     [0.0, 10.0, 0.0], [0.0, 0.0, 3.0]];
++        let moved: Vec<[f32; 3]> = fixed.iter()
++            .map(|p| [-p[1]+100.0, p[0]-25.0, p[2]+60.0]).collect();
++        assert!(kabsch(&fixed, &fixed, 2).unwrap().2 < 0.001);
++        assert!(kabsch(&moved, &fixed, 2).unwrap().2 < 0.001);
++    }
++
+     #[test]
+     fn test_kabsch_superimposer() {
+         //
+@@ -594,4 +597,4 @@ mod tests {
+         superimposer.set_atoms(&coords, &coords);
+         assert!(superimposer.get_rms() < 1e-6);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/structure/metrics.rs b/src/structure/metrics.rs
+index 982a391..916ace8 100644
+--- a/src/structure/metrics.rs
++++ b/src/structure/metrics.rs
+@@ -82,7 +82,7 @@ pub fn tm_score(distances: &PrecomputedDistances, d0: Option<f32>) -> f32 {
+     
+     let sum: f64 = (0..distances.n)
+         .map(|i| {
+-            let d_sq = distances.get_distance(i, i) as f64;
++            let d_sq = (distances.get_distance(i, i) as f64).powi(2);
+             1.0 / (1.0 + d_sq / d0_sq)
+         })
+         .sum();
+@@ -103,7 +103,7 @@ fn gdt_generic(distances: &PrecomputedDistances, cutoffs: &[f64]) -> f32 {
+         let cutoff_sq = cutoff * cutoff;
+         let count = (0..distances.n)
+             .filter(|&i| {
+-                let d_sq = distances.get_distance(i, i) as f64;
++                let d_sq = (distances.get_distance(i, i) as f64).powi(2);
+                 d_sq <= cutoff_sq
+             })
+             .count();

@@ -1,0 +1,110 @@
+{
+  "analysis_revision": "1bfc6cd0cfb6afe601b8694962c728d8fbe71f16",
+  "consolidated_revision": "a41727a9c52bb7be7276ef326dcd4f8590b5aa24",
+  "upstream_score_archives": {
+    "FoldDisco selected_matches.tsv.gz": "d5d8a2245f408156f2c17c0d3440f9b9cf6a0e05f1ee2f340f416f0da5bc991b",
+    "dMaSIF per_target.tsv.gz": "0ae297fdadfdf857963377019f252712f4ea6b55ed58791dc54e5be910e5927f"
+  },
+  "files": {
+    "data/figures/figure2A.png": {
+      "sha256": "b35ee9021aecdc13b318a0e72101b75dc76a62f6f518f2a1f0e683ca89271ad0",
+      "bytes": 174912
+    },
+    "data/figures/figure2B.png": {
+      "sha256": "419fb7521783098a5335867cd4217c9d18e5b5ffa21b5167b053eb35ef662816",
+      "bytes": 317676
+    },
+    "data/figures/figure2C.png": {
+      "sha256": "79a596834cee5c1661e172bdbe6e9ed7b9e03d6b393080376777ea34725d3c46",
+      "bytes": 179808
+    },
+    "data/figures/figure2D.png": {
+      "sha256": "92eb8bf44674ba0fef99d354a4832c4ac18f999d72cdd0087cef9eb3d2160740",
+      "bytes": 275324
+    },
+    "data/figures/figure4A.png": {
+      "sha256": "66a542414097b84f4e0096fd9dfa667e55c8855e5ae93f26b00c0a3c0fe64b05",
+      "bytes": 181079
+    },
+    "data/figures/figure4B.png": {
+      "sha256": "0a181eb20f6d7c0b68c06b30554f0878650ea01ebdc758380155af0a3e760503",
+      "bytes": 154317
+    },
+    "data/figures/figure4C.png": {
+      "sha256": "dde540796d4eccb1e85a49c8e28159ca5b41a5e2e15e6ae8451daefce189af37",
+      "bytes": 167859
+    },
+    "data/figures/figure4D.png": {
+      "sha256": "d3bcfe852a89a5455716918b8e4cf00631f80f4b9929442e697738b90a66a468",
+      "bytes": 169375
+    },
+    "data/figures/figure6.png": {
+      "sha256": "2b236e8a7545c56977c67bff6428094000d13405934e99ae17ffd4dd9dc2dc92",
+      "bytes": 946800
+    },
+    "data/figures/figureS1.png": {
+      "sha256": "2f92739436818c5a438715553a0126f1c8fc6b08e0b0de60713a22c6e4f26547",
+      "bytes": 1071514
+    },
+    "data/source/antigen_format_scores.tsv": {
+      "sha256": "1e7918ff98afae94c8047a37a161411a047a76d852a12381ce15968e734f2002",
+      "bytes": 6278
+    },
+    "data/source/antigen_formats.tsv": {
+      "sha256": "6bf0787abbabfc34d08ec91a34d786304c1bb8352f9c4c9d0b8d76ec72e0a7e9",
+      "bytes": 581
+    },
+    "data/source/dmasif.tsv.gz": {
+      "sha256": "60809d601eb77ec41ab5328839345e04f4a06789822014949b51d9383ae70782",
+      "bytes": 26602574
+    },
+    "data/source/folddisco.tsv.gz": {
+      "sha256": "a482577d291a69f03fca0d06696c7dd8413dbd81290492985fa323d9e0018b2b",
+      "bytes": 23512820
+    },
+    "data/source/global_sequence.tsv": {
+      "sha256": "58f7b089bc7634e5b3f724430c4e5de9312be04f08c3d95dd4c827b3b5a248f9",
+      "bytes": 82498
+    },
+    "data/source/local_sequence.tsv": {
+      "sha256": "bfb119c9a0d4dbadc4aaeebb221095495cea4f4e9c0b85bb13e94a5c44caae4b",
+      "bytes": 36440
+    },
+    "data/source/local_sequence_inputs.tsv": {
+      "sha256": "b7fe7c3c94b704509f84bda6ea529e24187d42ec8226ce424b7c7b0f6271a9f8",
+      "bytes": 127677
+    },
+    "data/source/reap_pairs.tsv": {
+      "sha256": "14deb543862f36e8b9044fcabf81071ac5d91f26bef82e1e9f77bc5f0d5ed1d3",
+      "bytes": 20655
+    },
+    "data/source/structural_protocol.json": {
+      "sha256": "7958881e308ed5048fe2d1edd3d10adfcdb9c844b428ba942b9b57a319d8a65c",
+      "bytes": 54699
+    },
+    "data/source/surface_examples.json.gz": {
+      "sha256": "4a386d123cbed68e103cf900fb4ffc2177f46d90c3d1d7fdba58d87701333956",
+      "bytes": 35965
+    },
+    "data/source/tm_align.tsv": {
+      "sha256": "daa18253b7890c50f19fcb6ebd1bbab32d7b7c7945747346ba95b8dec47138bd",
+      "bytes": 9527
+    },
+    "data/source/tm_coordinate_sources.tsv": {
+      "sha256": "996dd3a2910cfb1731e64ec335feb404c1d87c700f260ecea4f01d38b0ff7996",
+      "bytes": 26203
+    },
+    "data/source/tm_coordinates.zip": {
+      "sha256": "6df699f80e1d294d91940aef19b004574ba2303183d2016097396ab4bb0a6835",
+      "bytes": 6404164
+    },
+    "data/source/tm_jobs.tsv": {
+      "sha256": "31d92c2355dd740a5d9b440b85f16a35c5fdc78d09ab3d8f09b0d73ffe259a97",
+      "bytes": 31568
+    },
+    "data/source/tm_preparations.tsv": {
+      "sha256": "867db4896dbc0374e39bd0b4ff17658baa4fdccce21494c6ca119e28f29c0542",
+      "bytes": 8048
+    }
+  }
+}
