@@ -1,10 +1,36 @@
 # Do Clinical Antibody Off-Targets Resemble Their Intended Targets?
 
-This repository accompanies *Do Clinical Antibody Off-Targets Resemble Their Intended Targets? A Multiscale Sequence, Structure, and Surface Analysis* by Adil Yusuf and Hassan Kane, GEM workshop at NeurIPS 2026. It analyzes 140 off-target interactions across 46 clinical-stage or FDA-approved antibodies using the REAP study by Dai et al. [Original REAP study](https://doi.org/10.1016/j.str.2026.02.012)
+*A Multiscale Sequence, Structure, and Surface Analysis*
 
-## Reproduce the analysis
+Adil Yusuf and Hassan Kane · GEM Workshop, NeurIPS 2026
 
-Use Python 3.11 or 3.12 and `curl`. The default run uses a CPU. It downloads and verifies the five publisher workbooks, checks the independently selected cohort, calculates the epitope background tests from frozen scores, and generates Figures 1–6, Figure S1, Tables S1–S8, and the pair-level results under `build/`.
+Antibodies can bind selectively to unintended antigens. We asked how often those antigens resemble the intended target in sequence, overall structure, or local surface features. We analyzed **140 off-target interactions across 46 clinical-stage or FDA-approved antibodies** from Dai et al.’s rapid extracellular antigen profiling (REAP) yeast-display screen against human extracellular proteins. [Original REAP study](https://doi.org/10.1016/j.str.2026.02.012)
+
+Most pairs showed limited global resemblance. Median sequence identity was 5.1%, and the median TM-score, normalized by intended-target length, was 0.084. The local epitope comparisons showed little evidence of consistent enrichment over the library background. The availability of suitable structures and the sensitivity of the comparisons to their input coordinates limit the interpretation.
+
+## What we compared
+
+We compared entire antigens as well as local regions. For the epitope analyses, we used the region contacted by the antibody in an experimental structure of its intended target and searched for similar regions on other antigens.
+
+| Analysis | What we measured | Off-target pairs analyzed |
+| --- | --- | ---: |
+| Amino acid sequence | Global identity across the assayed regions and local similarity by Smith–Waterman alignment | 128 global, 140 local |
+| Overall structure | Agreement between three-dimensional antigen structures using TM-align | 108 |
+| Local epitope structure | Similar arrangements of residues using FoldDisco | 25 |
+| Local epitope surface | Similar surface geometry and chemistry using dMaSIF | 28 |
+
+## Where to start
+
+| Location | What you’ll find |
+| --- | --- |
+| [`supplement/`](supplement/) | The [standalone supplementary information](supplement/supplementary_information.pdf), [Tables S1–S8](supplement/tables/), and the [pair-by-pair results](supplement/tables/pair_metrics.tsv). |
+| [`analysis/`](analysis/) | The main reproduction script and separate entry points for sequence, structure, and surface checks. |
+| [`data/`](data/) | The analyzed interactions, archived scores, prepared structures, molecular views, and a manifest of the publisher’s workbooks. |
+| [`docs/`](docs/) | A [guide to the data and outputs](docs/data.md) and the [structural methods](docs/structural_methods.md), including the inputs required for a fresh search. |
+
+## Reproduce the figures and tables
+
+From the repository root, use Python 3.11 or 3.12 and `curl`.
 
 ```sh
 python3 -m venv .venv
@@ -13,23 +39,25 @@ python -m pip install -r requirements.txt
 python analysis/reproduce.py
 ```
 
-To reuse downloaded workbooks offline, run `python analysis/reproduce.py --offline`. Pass `--publisher-dir PATH` for a separate workbook cache and `--tables-only` to skip figure rendering. The numerical plots are drawn from the archived scores. The molecular panels use archived visual evidence. See the [data and output guide](docs/data.md) for the figure sources and original data.
+The first run downloads and verifies the five publisher workbooks. It builds Figures 1–6 and S1 in `build/figures/`, writes the supplementary and pair-level tables to `build/tables/`, and records the numerical checks in `build/checks.json`. It runs on a CPU, recalculates the statistics from archived scores, and uses the saved molecular views for the structural examples.
 
-The [standalone supplementary information](supplement/supplementary_information.pdf) contains Appendices A–E. The [machine-readable supplementary tables](supplement/tables) include Tables S1–S8 and supporting pair-level data.
+Use `--tables-only` to skip figure rendering, `--offline` to use cached workbooks, or `--publisher-dir PATH` to use a different workbook cache.
 
-## Rerun individual methods
+### Run individual checks
 
-```sh
-python analysis/sequence.py --smoke
-python analysis/sequence.py --workers 4
-python analysis/tm_align.py --binary TMalign
-python analysis/structural_examples.py
-```
+| Command | What it runs |
+| --- | --- |
+| `python analysis/sequence.py --smoke` | Recomputes the 128 global sequence identities and exercises the local permutation code on one pair. |
+| `python analysis/sequence.py --workers 4` | Repeats both 9,999-shuffle tests for each of the 202 unique ordered sequence pairs. |
+| `python analysis/tm_align.py --binary TMalign` | Reruns 236 comparisons using the prepared structures and TM-align version 20210520. |
+| `python analysis/structural_examples.py` | Checks the geometry and scores of seven saved dMaSIF placements. |
 
-The sequence command checks all 128 global identities and the full command repeats the two 9,999-shuffle local tests for all 202 unique ordered pairs. The TM-align command uses version 20210520 and the exact prepared coordinate crops for 236 comparisons across the two preparation policies. The structural example command checks the geometry and score of seven saved dMaSIF placements.
+Fresh whole-library searches require prepared target libraries and, for dMaSIF, regenerated surface descriptors.
 
-Whole-library FoldDisco completion and dMaSIF descriptor generation are currently covered by the archived-score replay. The [structural methods](docs/structural_methods.md) identify the upstream sources, exact FoldDisco patch, surface registration implementation, and prepared inputs needed for a fresh search.
+## Note on Figure 6
 
-## Figure 6 assay annotation
+Carlumab–CCL11 ranked second among the 6,107 constructs in the unfiltered dMaSIF library. The paper describes CCL11 as a REAP nonhit. The public score workbooks leave the carlumab–CCL11 measurement unreported, and the release records it as a library comparator.
 
-The carlumab–CCL11 surface example has rank 2 among the 6,107 unfiltered library constructs. The original caption calls CCL11 a REAP nonhit. The public Dai score workbooks do not supply an antibody–construct measurement for this pair. This release records its assay status as unreported in those workbooks and its structural role as a library comparator.
+## Citation
+
+If you use the analysis, please cite the workshop paper and the original REAP study. [Citation metadata](CITATION.cff)
